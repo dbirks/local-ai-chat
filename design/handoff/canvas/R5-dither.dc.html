@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dithered icon directions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+.col{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.big{width:150px;height:150px;border-radius:34px;image-rendering:pixelated;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.sm{width:62px;height:62px;border-radius:14px;image-rendering:pixelated}
+.hs{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;width:80px}
+</style>
+</helmet>
+<div style="width: 1330px; height: 600px; box-sizing: border-box; padding: 48px 56px; background: #16171A; color: #F2F2F4; font-family: -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 28px">
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <h1 style="margin: 0; font-size: 32px; line-height: 38px; font-weight: 700; letter-spacing: -0.4px">Dithered, warm light</h1>
+    <p style="margin: 0; font-size: 16px; line-height: 23px; color: #A6A8AE">Seven takes on the porch-light feeling, drawn on a 64-pixel grid with ordered dithering in six warm tones (one-bit uses just two).</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 20px">
+    <div class="col"><img class="big" src="/_blob/a8700302dd75c73cb304797795cc8919" alt="Dithered porch lantern glowing, a speech bubble in its glass"><div style="font-size: 16px; font-weight: 600; margin-top: 4px">Lantern</div><div style="font-size: 13px; line-height: 18px; color: #A6A8AE">The porch light, left on for you.</div></div>
+    <div class="col"><img class="big" src="/_blob/b49baad6a0a74edc6d2336ab0f1048a4" alt="Dithered house at night with a glowing window shaped like a speech bubble"><div style="font-size: 16px; font-weight: 600; margin-top: 4px">Lit window</div><div style="font-size: 13px; line-height: 18px; color: #A6A8AE">Someone’s home. The window talks.</div></div>
+    <div class="col"><img class="big" src="/_blob/35c0a23edb8da2e9f7efa7d01826b71b" alt="Dithered harvest moon over two house silhouettes with a small speech bubble"><div style="font-size: 16px; font-weight: 600; margin-top: 4px">Harvest moon</div><div style="font-size: 13px; line-height: 18px; color: #A6A8AE">Late-night chats with the homelab.</div></div>
+    <div class="col"><img class="big" src="/_blob/897d1ee55220f47b8efa2c83b7a1f3c2" alt="Dithered sunset where the sun is a speech bubble setting on the horizon"><div style="font-size: 16px; font-weight: 600; margin-top: 4px">Sunset bubble</div><div style="font-size: 13px; line-height: 18px; color: #A6A8AE">Retro sunset; the sun is the bubble.</div></div>
+    <div class="col"><img class="big" src="/_blob/9f59b7d31545e4109dfbfaaa988cc7af" alt="Two-colour pixel house with a speech bubble on yellow"><div style="font-size: 16px; font-weight: 600; margin-top: 4px">One-bit</div><div style="font-size: 13px; line-height: 18px; color: #A6A8AE">Classic two-colour, reads at any size.</div></div>
+    <div class="col"><img class="big" src="/_blob/fd17c07d6fb12c8cd4341b673d1f65ed" alt="Dithered candle whose glow forms a speech bubble"><div style="font-size: 16px; font-weight: 600; margin-top: 4px">Candle</div><div style="font-size: 13px; line-height: 18px; color: #A6A8AE">Quiet and private; the glow is the bubble.</div></div>
+    <div class="col"><img class="big" src="/_blob/ed76669e7d841e1180ea4c7d96b7ccf7" alt="Dithered rolling hills at dusk with a small house and a speech-bubble cloud"><div style="font-size: 16px; font-weight: 600; margin-top: 4px">Fields</div><div style="font-size: 13px; line-height: 18px; color: #A6A8AE">Homestead on a hill, a bubble for a cloud.</div></div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+    <div style="background: #243241; border-radius: 22px; padding: 18px 12px; display: flex; justify-content: space-around">
+      <div class="hs"><img class="sm" src="/_blob/a8700302dd75c73cb304797795cc8919" alt=""><span>Lantern</span></div>
+      <div class="hs"><img class="sm" src="/_blob/b49baad6a0a74edc6d2336ab0f1048a4" alt=""><span>Window</span></div>
+      <div class="hs"><img class="sm" src="/_blob/35c0a23edb8da2e9f7efa7d01826b71b" alt=""><span>Moon</span></div>
+      <div class="hs"><img class="sm" src="/_blob/897d1ee55220f47b8efa2c83b7a1f3c2" alt=""><span>Sunset</span></div>
+      <div class="hs"><img class="sm" src="/_blob/9f59b7d31545e4109dfbfaaa988cc7af" alt=""><span>One-bit</span></div>
+      <div class="hs"><img class="sm" src="/_blob/fd17c07d6fb12c8cd4341b673d1f65ed" alt=""><span>Candle</span></div>
+      <div class="hs"><img class="sm" src="/_blob/ed76669e7d841e1180ea4c7d96b7ccf7" alt=""><span>Fields</span></div>
+    </div>
+    <div style="background: #DCE3E8; color: #1C1C1E; border-radius: 22px; padding: 18px 12px; display: flex; justify-content: space-around">
+      <div class="hs"><img class="sm" src="/_blob/a8700302dd75c73cb304797795cc8919" alt=""><span>Lantern</span></div>
+      <div class="hs"><img class="sm" src="/_blob/b49baad6a0a74edc6d2336ab0f1048a4" alt=""><span>Window</span></div>
+      <div class="hs"><img class="sm" src="/_blob/35c0a23edb8da2e9f7efa7d01826b71b" alt=""><span>Moon</span></div>
+      <div class="hs"><img class="sm" src="/_blob/897d1ee55220f47b8efa2c83b7a1f3c2" alt=""><span>Sunset</span></div>
+      <div class="hs"><img class="sm" src="/_blob/9f59b7d31545e4109dfbfaaa988cc7af" alt=""><span>One-bit</span></div>
+      <div class="hs"><img class="sm" src="/_blob/fd17c07d6fb12c8cd4341b673d1f65ed" alt=""><span>Candle</span></div>
+      <div class="hs"><img class="sm" src="/_blob/ed76669e7d841e1180ea4c7d96b7ccf7" alt=""><span>Fields</span></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1330,"height":600}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

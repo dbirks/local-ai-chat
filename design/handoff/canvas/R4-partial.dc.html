@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>One feature down</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F2F2F4}a:hover{color:#fff}
+.glass{background:rgba(44,46,51,.55);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 30px rgba(0,0,0,.4)}
+button{font:inherit;cursor:pointer}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0E0F11; color: #F2F2F4; font-family: -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif">
+
+  <div style="position: absolute; top: 58px; left: 16px">
+    <a href="R3-sidebar.dc.html" class="glass" aria-label="Chats" style="width: 44px; height: 44px; border-radius: 22px; color: #F2F2F4; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h10"/></svg>
+    </a>
+  </div>
+
+  <div style="position: absolute; top: 300px; left: 32px; right: 32px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center">
+    <h1 style="margin: 0; font-size: 30px; line-height: 36px; font-weight: 600; letter-spacing: -0.5px">What’s on your mind?</h1>
+    <div style="display: flex; align-items: center; gap: 8px; font-size: 14px; color: #9A9CA3"><span style="width: 8px; height: 8px; border-radius: 4px; background: #34C759"></span>homelab · Qwen3 27B</div>
+  </div>
+
+  <div class="glass" role="status" style="position: absolute; left: 16px; right: 16px; bottom: 100px; border-radius: 18px; padding: 10px 6px 10px 14px; display: flex; align-items: center; gap: 12px">
+    <span style="width: 30px; height: 30px; border-radius: 8px; background: #3A2A17; color: #E8A33D; display: flex; align-items: center; justify-content: center; flex-shrink: 0"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M3 3l18 18"/></svg></span>
+    <span style="flex: 1; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 15px; font-weight: 600">Dictation isn’t responding</span><span style="font-size: 13px; line-height: 18px; color: #9A9CA3">The mic is hidden until it’s back. Chat works as normal.</span></span>
+    <button aria-label="Dismiss" style="width: 36px; height: 36px; border-radius: 18px; border: 0; background: transparent; color: #9A9CA3; display: flex; align-items: center; justify-content: center; padding: 0; flex-shrink: 0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+  </div>
+
+  <div style="position: absolute; left: 12px; right: 12px; bottom: 34px; display: flex; align-items: flex-end; gap: 8px">
+    <button class="glass" aria-label="Attach or create" style="width: 52px; height: 52px; border-radius: 26px; color: #F2F2F4; display: flex; align-items: center; justify-content: center; padding: 0; flex-shrink: 0">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+    </button>
+    <a href="R3-focused.dc.html" class="glass" style="flex: 1; min-width: 0; height: 52px; border-radius: 26px; display: flex; align-items: center; padding: 0 18px; text-decoration: none; font-size: 17px; color: #7C7E86">Ask anything</a>
+    <button aria-label="Start live voice" style="width: 52px; height: 52px; border-radius: 26px; border: 0; background: #F2F2F4; color: #0E0F11; display: flex; align-items: center; justify-content: center; padding: 0; flex-shrink: 0">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg>
+    </button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

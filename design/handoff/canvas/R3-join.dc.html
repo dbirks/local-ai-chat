@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Joining the family library</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F2F2F4}a:hover{color:#fff}
+button{font:inherit;cursor:pointer}
+.step{display:flex;gap:12px;align-items:flex-start;padding:14px}
+.num{width:26px;height:26px;border-radius:13px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
+.sm{height:32px;border-radius:16px;border:0;background:#F2F2F4;color:#0E0F11;padding:0 12px;font-size:14px;font-weight:600;flex-shrink:0;align-self:center}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0E0F11; color: #F2F2F4; font-family: -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif; display: flex; flex-direction: column; padding: 92px 20px 34px; box-sizing: border-box">
+
+  <div style="display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+    <span style="width: 64px; height: 64px; border-radius: 18px; background: #2B2417; color: #E8A33D; display: flex; align-items: center; justify-content: center"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
+    <h1 style="margin: 4px 0 0; font-size: 26px; line-height: 32px; font-weight: 700; letter-spacing: -0.3px">Join David’s library</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 21px; color: #A6A8AE">Every chat and image he and the family keep, synced through iCloud. 48 chats so far.</p>
+  </div>
+
+  <div style="margin-top: 28px; background: #1A1B1E; border-radius: 18px; overflow: hidden">
+    <div class="step">
+      <span class="num" style="background: #1F3A27; color: #34C759"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Done"><path d="M5 12l5 5 9-10"/></svg></span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">Joined on iCloud</span><span style="font-size: 14px; line-height: 19px; color: #A6A8AE">You can read everything now.</span></span>
+    </div>
+    <div style="height: 1px; background: #26282C; margin-left: 52px"></div>
+    <div class="step">
+      <span class="num" style="background: #2A2C31; color: #F2F2F4">2</span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600">Reach homelab</span><span style="font-size: 14px; line-height: 19px; color: #A6A8AE">This iPhone needs to be able to reach it.</span></span>
+      <button class="sm">Test</button>
+    </div>
+    <div style="height: 1px; background: #26282C; margin-left: 52px"></div>
+    <div class="step">
+      <span class="num" style="background: #2A2C31; color: #9A9CA3">3</span>
+      <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px; font-weight: 600; color: #C7C8CD">Connect</span><span style="font-size: 14px; line-height: 19px; color: #8E9097">The address came with the invite. Add a key if David gave you one.</span></span>
+    </div>
+  </div>
+
+  <p style="margin: 16px 6px 0; font-size: 13px; line-height: 18px; color: #8E9097">Until you’re connected you can read but not send. Private chats you start stay in your own iCloud.</p>
+
+  <span style="flex: 1"></span>
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <a href="R3-sidebar.dc.html" style="height: 52px; border-radius: 26px; background: #F2F2F4; color: #0E0F11; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">Open the library</a>
+    <button style="height: 44px; border: 0; background: transparent; color: #C7C8CD; font-size: 16px">Not now</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

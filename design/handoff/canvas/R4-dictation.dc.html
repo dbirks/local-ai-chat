@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Dictation recording</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F2F2F4}a:hover{color:#fff}
+.glass{background:rgba(44,46,51,.55);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 30px rgba(0,0,0,.4)}
+button{font:inherit;cursor:pointer}
+@keyframes rec{from{opacity:1}to{opacity:.35}}
+.rec{animation:rec .8s ease-in-out infinite alternate}
+@media (prefers-reduced-motion: reduce){.rec{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0E0F11; color: #F2F2F4; font-family: -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif">
+
+  <div style="position: absolute; top: 120px; left: 20px; right: 20px; display: flex; flex-direction: column; gap: 14px; font-size: 17px; line-height: 25px">
+    <div style="align-self: flex-end; max-width: 280px; background: #26282C; border-radius: 22px; padding: 10px 16px">Which whisper model should I keep loaded?</div>
+    <p style="margin: 0">Keep <b style="font-weight: 600">large-v3-turbo</b>. On the 5090 it transcribes a 30-second clip in well under a second, and it’s close enough to large-v3 for dictation.</p>
+    <p style="margin: 0; color: #C7C8CD">If VRAM gets tight when the 70B is loaded, drop to distil-large-v3.</p>
+  </div>
+
+  <div style="position: absolute; top: 58px; left: 16px; right: 16px; display: flex; align-items: center; justify-content: space-between">
+    <a href="R3-sidebar.dc.html" class="glass" aria-label="Chats" style="width: 44px; height: 44px; border-radius: 22px; color: #F2F2F4; display: flex; align-items: center; justify-content: center">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h10"/></svg>
+    </a>
+    <a href="R3-focused.dc.html" class="glass" aria-label="New chat" style="width: 44px; height: 44px; border-radius: 22px; color: #F2F2F4; display: flex; align-items: center; justify-content: center">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></svg>
+    </a>
+  </div>
+
+  <div style="position: absolute; left: 12px; right: 12px; bottom: 34px; display: flex; flex-direction: column; gap: 10px">
+    <div style="display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; color: #9A9CA3">
+      <span class="rec" style="width: 8px; height: 8px; border-radius: 4px; background: #FF453A"></span>
+      Listening · Whisper Turbo
+    </div>
+    <div class="glass" role="group" aria-label="Dictation" style="height: 64px; border-radius: 32px; display: flex; align-items: center; gap: 8px; padding: 0 8px">
+      <button aria-label="Cancel dictation" style="width: 46px; height: 46px; border-radius: 23px; border: 0; background: rgba(255,255,255,.08); color: #F2F2F4; display: flex; align-items: center; justify-content: center; padding: 0; flex-shrink: 0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+      <div aria-hidden="true" style="flex: 1; min-width: 0; height: 36px; display: flex; align-items: center; gap: 3px; overflow: hidden">
+        <sc-for list="{{bars}}" as="b" hint-placeholder-count="30"><span style="width: 3px; height: {{b.h}}px; border-radius: 2px; background: {{b.c}}; flex-shrink: 0"></span></sc-for>
+      </div>
+      <span style="font-size: 15px; font-variant-numeric: tabular-nums; color: #C7C8CD; flex-shrink: 0">0:07</span>
+      <button aria-label="Stop and put the words in the message box" style="width: 46px; height: 46px; border-radius: 23px; border: 0; background: rgba(255,255,255,.08); color: #F2F2F4; display: flex; align-items: center; justify-content: center; padding: 0; flex-shrink: 0">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>
+      </button>
+      <button aria-label="Stop and send" style="width: 46px; height: 46px; border-radius: 23px; border: 0; background: #F2F2F4; color: #0E0F11; display: flex; align-items: center; justify-content: center; padding: 0; flex-shrink: 0">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </button>
+    </div>
+    <div style="text-align: center; font-size: 12px; color: #7C7E86">✓ to edit the text first · ↑ to send it now</div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const hs = [6,10,18,26,14,8,20,30,22,12,6,16,28,34,24,14,10,18,12,6,4,4,4,4,4,4,4,4,4,4];
+    return { bars: hs.map((h, i) => ({ h, c: i < 20 ? '#F2F2F4' : '#4A4C52' })) };
+  }
+}
+</script>
+</body>
+</html>

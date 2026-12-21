@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Family library settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F2F2F4}a:hover{color:#fff}
+button{font:inherit;cursor:pointer}
+.card{background:#1C1D20;border-radius:16px;overflow:hidden}
+.prow{display:flex;align-items:center;gap:12px;min-height:54px;padding:8px 14px;box-sizing:border-box;border-bottom:1px solid #2A2C31}
+.av{width:34px;height:34px;border-radius:17px;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.st{display:flex;align-items:center;gap:6px;font-size:13px}
+.dot{width:7px;height:7px;border-radius:4px}
+.seg{flex:1;height:30px;border-radius:9px;border:0;font-size:14px;font-weight:600}
+.lbl{font-size:13px;color:#8E9097;padding:0 16px;margin:16px 0 6px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0E0F11; color: #F2F2F4; font-family: -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif; padding: 58px 16px 34px; box-sizing: border-box">
+
+  <a href="R3-settings.dc.html" aria-label="Back to Settings" style="width: 44px; height: 44px; border-radius: 22px; background: #24262A; border: 1px solid rgba(255,255,255,.1); color: #F2F2F4; display: flex; align-items: center; justify-content: center; box-sizing: border-box">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+  </a>
+  <h1 style="margin: 10px 4px 6px; font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.4px">Family library</h1>
+  <p style="margin: 0 4px; font-size: 15px; line-height: 21px; color: #A6A8AE">Everyone here sees every chat and image, and can keep chatting on homelab. It all syncs through your iCloud.</p>
+
+  <div class="lbl">People</div>
+  <div class="card">
+    <div class="prow"><span class="av" style="background: #3A3C42; color: #F2F2F4">D</span><span style="flex: 1; font-size: 16px">You</span><span style="font-size: 14px; color: #9A9CA3">Owner</span></div>
+    <div class="prow"><span class="av" style="background: #E8A33D; color: #2A1800">S</span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px">Sam</span><span class="st" style="color: #9A9CA3"><span class="dot" style="background: #34C759"></span>Connected to homelab</span></span></div>
+    <div class="prow"><span class="av" style="background: #7AA7FF; color: #08204A">A</span><span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 16px">Alex</span><span class="st" style="color: #9A9CA3"><span class="dot" style="background: #E8A33D"></span>Can read, can’t reach homelab</span></span><button style="height: 32px; border-radius: 16px; border: 0; background: #F2F2F4; color: #0E0F11; padding: 0 12px; font-size: 14px; font-weight: 600; flex-shrink: 0">Fix</button></div>
+    <button class="prow" style="width: 100%; border: 0; border-bottom: 0; background: transparent; color: #F2F2F4; text-align: left; font-size: 16px">
+      <span class="av" style="background: #2A2C31; color: #F2F2F4"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span>
+      <span style="flex: 1">Invite someone</span>
+    </button>
+  </div>
+
+  <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px; margin-top: 16px">
+    <span style="font-size: 16px">Others can</span>
+    <div role="radiogroup" aria-label="Permission" style="display: flex; gap: 2px; padding: 2px; border-radius: 11px; background: #24262A; width: 190px">
+      <button role="radio" aria-checked="true" class="seg" style="background: #45474D; color: #F2F2F4">Chat</button>
+      <button role="radio" aria-checked="false" class="seg" style="background: transparent; color: #C7C8CD">Only read</button>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top: 16px; padding: 12px 14px; display: flex; gap: 12px; align-items: center">
+    <span style="flex: 1; display: flex; flex-direction: column; gap: 3px"><span style="font-size: 16px">Allow private chats</span><span style="font-size: 13px; line-height: 18px; color: #9A9CA3">Anyone can start a chat only they see. It stays in their own iCloud.</span></span>
+    <button role="switch" aria-checked="true" aria-label="Allow private chats" style="width: 48px; height: 29px; border-radius: 15px; border: 0; background: #34C759; padding: 2px; display: flex; justify-content: flex-end; flex-shrink: 0"><span style="width: 25px; height: 25px; border-radius: 13px; background: #fff"></span></button>
+  </div>
+
+  <p style="margin: 10px 16px 0; font-size: 13px; line-height: 18px; color: #8E9097">Your API key and server settings never leave your devices.</p>
+
+  <button style="margin-top: 14px; width: 100%; height: 48px; border-radius: 16px; border: 0; background: #1C1D20; color: #FF6961; font-size: 16px; text-align: left; padding: 0 14px">Stop sharing the library</button>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
