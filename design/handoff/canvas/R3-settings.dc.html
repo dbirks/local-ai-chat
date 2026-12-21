@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F2F2F4}a:hover{color:#fff}
+button{font:inherit;cursor:pointer}
+.card{background:#1C1D20;border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 14px;color:#F2F2F4;text-decoration:none;font-size:16px;box-sizing:border-box}
+.sep{height:1px;background:#2A2C31;margin-left:56px}
+.ic{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.val{font-size:15px;color:#9A9CA3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.lbl{font-size:13px;color:#8E9097;padding:0 16px;margin:18px 0 6px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0E0F11; color: #F2F2F4; font-family: -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif; padding: 58px 16px 34px; box-sizing: border-box">
+
+  <a href="R3-sidebar.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 22px; background: #24262A; border: 1px solid rgba(255,255,255,.1); color: #F2F2F4; display: flex; align-items: center; justify-content: center; box-sizing: border-box">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+  </a>
+  <h1 style="margin: 10px 4px 0; font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.4px">Settings</h1>
+
+  <div class="lbl" style="display: flex; align-items: center; gap: 6px"><span style="width: 7px; height: 7px; border-radius: 4px; background: #34C759"></span>homelab · connected</div>
+  <div class="card">
+    <a href="A-models.dc.html" class="row"><span class="ic" style="background: #1B2A44; color: #7AA7FF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="6" rx="1.5"/><rect x="4" y="14" width="16" height="6" rx="1.5"/><path d="M8 7h.01M8 17h.01"/></svg></span><span style="flex: 1">Server</span><span class="val">homelab.tail1a2b.ts.net</span></a>
+    <div class="sep"></div>
+    <a href="R3-models.dc.html" class="row"><span class="ic" style="background: #2E2547; color: #B79CFF"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7h8a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4zM12 7V4M9 13h.01M15 13h.01"/></svg></span><span style="flex: 1">Models</span><span class="val">10 · 4 renamed</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7C7E86" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+    <div class="sep"></div>
+    <a href="A-models.dc.html" class="row"><span class="ic" style="background: #173B36; color: #5EE0B4"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span><span style="flex: 1">Voice and dictation</span><span class="val">Whisper · Kokoro</span></a>
+    <div class="sep"></div>
+    <a href="A-models.dc.html" class="row"><span class="ic" style="background: #3B2A17; color: #F0A050"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg></span><span style="flex: 1">Images</span><span class="val">Flux Schnell</span></a>
+  </div>
+
+  <div class="lbl">Sharing</div>
+  <div class="card">
+    <a href="R3-family.dc.html" class="row" style="min-height: 56px"><span class="ic" style="background: #2B2417; color: #E8A33D"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span><span style="flex: 1; display: flex; flex-direction: column"><span>Family library</span><span style="font-size: 13px; color: #9A9CA3">Shared with Sam and Alex</span></span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7C7E86" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></a>
+  </div>
+
+  <div class="lbl">App</div>
+  <div class="card">
+    <div class="row"><span class="ic" style="background: #2A2C31; color: #C7C8CD"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 4v16" /><path d="M12 4a8 8 0 0 1 0 16z" fill="currentColor"/></svg></span><span style="flex: 1">Appearance</span><span class="val">Match iPhone</span></div>
+    <div class="sep"></div>
+    <div class="row"><span class="ic" style="background: #2A2C31; color: #C7C8CD"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/></svg></span><span style="flex: 1">Privacy</span><span class="val">No analytics, ever</span></div>
+  </div>
+  <p style="margin: 10px 16px 0; font-size: 13px; line-height: 18px; color: #8E9097">Your chats go to homelab and your iCloud. Nowhere else.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

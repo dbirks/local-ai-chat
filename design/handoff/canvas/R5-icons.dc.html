@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>App icon directions</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+.col{display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center}
+.hs{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;width:76px}
+</style>
+</helmet>
+<div style="width: 1330px; height: 620px; box-sizing: border-box; padding: 48px 56px; background: #16171A; color: #F2F2F4; font-family: -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 28px">
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <h1 style="margin: 0; font-size: 32px; line-height: 38px; font-weight: 700; letter-spacing: -0.4px">App icon directions</h1>
+    <p style="margin: 0; font-size: 16px; line-height: 23px; color: #A6A8AE">Same idea throughout: a little house that talks. Three of them carry the earthy, hand-drawn feel; the chalk one keeps it but sits on the app’s own dark.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 24px">
+    <div class="col">
+      <dc-import name="Icon" variant="pencil" size="180" hint-size="180px,180px"></dc-import>
+      <div style="font-size: 17px; font-weight: 600; margin-top: 4px">Pencil on paper</div>
+      <div style="font-size: 13px; line-height: 18px; color: #A6A8AE">Graphite lines, sage and terracotta washes, paper grain.</div>
+    </div>
+    <div class="col">
+      <dc-import name="Icon" variant="chalk" size="180" hint-size="180px,180px"></dc-import>
+      <div style="font-size: 17px; font-weight: 600; margin-top: 4px">Chalk on slate</div>
+      <div style="font-size: 13px; line-height: 18px; color: #A6A8AE">The same sketch on the app’s dark, one lit window.</div>
+    </div>
+    <div class="col">
+      <dc-import name="Icon" variant="earth" size="180" hint-size="180px,180px"></dc-import>
+      <div style="font-size: 17px; font-weight: 600; margin-top: 4px">Clay</div>
+      <div style="font-size: 13px; line-height: 18px; color: #A6A8AE">Flat terracotta and sage; the house is the speech bubble.</div>
+    </div>
+    <div class="col">
+      <dc-import name="Icon" variant="porch" size="180" hint-size="180px,180px"></dc-import>
+      <div style="font-size: 17px; font-weight: 600; margin-top: 4px">Porch light</div>
+      <div style="font-size: 13px; line-height: 18px; color: #A6A8AE">A warm lantern left on, a bubble in its glass.</div>
+    </div>
+    <div class="col">
+      <dc-import name="Icon" variant="glass" size="180" hint-size="180px,180px"></dc-import>
+      <div style="font-size: 17px; font-weight: 600; margin-top: 4px">Glass</div>
+      <div style="font-size: 13px; line-height: 18px; color: #A6A8AE">Matches the app’s Quiet Glass look exactly.</div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px">
+    <div style="background: #243241; border-radius: 22px; padding: 20px; display: flex; justify-content: space-around; align-items: flex-start">
+      <div class="hs"><dc-import name="Icon" variant="pencil" size="62" hint-size="62px,62px"></dc-import><span>Pencil</span></div>
+      <div class="hs"><dc-import name="Icon" variant="chalk" size="62" hint-size="62px,62px"></dc-import><span>Chalk</span></div>
+      <div class="hs"><dc-import name="Icon" variant="earth" size="62" hint-size="62px,62px"></dc-import><span>Clay</span></div>
+      <div class="hs"><dc-import name="Icon" variant="porch" size="62" hint-size="62px,62px"></dc-import><span>Porch</span></div>
+      <div class="hs"><dc-import name="Icon" variant="glass" size="62" hint-size="62px,62px"></dc-import><span>Glass</span></div>
+    </div>
+    <div style="background: #DCE3E8; color: #1C1C1E; border-radius: 22px; padding: 20px; display: flex; justify-content: space-around; align-items: flex-start">
+      <div class="hs"><dc-import name="Icon" variant="pencil" size="62" hint-size="62px,62px"></dc-import><span>Pencil</span></div>
+      <div class="hs"><dc-import name="Icon" variant="chalk" size="62" hint-size="62px,62px"></dc-import><span>Chalk</span></div>
+      <div class="hs"><dc-import name="Icon" variant="earth" size="62" hint-size="62px,62px"></dc-import><span>Clay</span></div>
+      <div class="hs"><dc-import name="Icon" variant="porch" size="62" hint-size="62px,62px"></dc-import><span>Porch</span></div>
+      <div class="hs"><dc-import name="Icon" variant="glass" size="62" hint-size="62px,62px"></dc-import><span>Glass</span></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1330,"height":620}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

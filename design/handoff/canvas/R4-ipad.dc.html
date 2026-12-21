@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>iPad landscape</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+body{margin:0}
+a{color:#F2F2F4}a:hover{color:#fff}
+.glass{background:rgba(44,46,51,.55);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 30px rgba(0,0,0,.4)}
+button{font:inherit;cursor:pointer}
+.row{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border-radius:10px;color:#F2F2F4;text-decoration:none;font-size:15px;box-sizing:border-box}
+.lbl{font-size:12px;color:#8E9097;padding:0 10px;margin:12px 0 2px}
+.av{width:20px;height:20px;border-radius:10px;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg{flex:1;height:28px;border-radius:8px;border:0;font-size:13px;font-weight:600}
+.ic{width:34px;height:34px;border:0;background:transparent;color:#9A9CA3;display:flex;align-items:center;justify-content:center;padding:0;border-radius:17px}
+</style>
+</helmet>
+<div style="width: 1180px; height: 820px; position: relative; overflow: hidden; background: #0E0F11; color: #F2F2F4; font-family: -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif; display: flex">
+
+  <nav aria-label="Chats" style="width: 320px; flex-shrink: 0; background: #16171A; padding: 32px 12px 20px; box-sizing: border-box; display: flex; flex-direction: column; border-right: 1px solid #222428">
+    <div style="display: flex; gap: 8px">
+      <label style="flex: 1; min-width: 0; height: 38px; border-radius: 19px; background: #24262A; display: flex; align-items: center; gap: 8px; padding: 0 12px">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#9A9CA3" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input placeholder="Search" aria-label="Search chats" style="flex: 1; min-width: 0; width: 0; background: transparent; border: 0; outline: none; color: #F2F2F4; font: inherit; font-size: 15px">
+      </label>
+      <a href="R3-focused.dc.html" aria-label="New chat" style="width: 38px; height: 38px; border-radius: 19px; background: #24262A; color: #F2F2F4; display: flex; align-items: center; justify-content: center; flex-shrink: 0">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></svg>
+      </a>
+    </div>
+    <a href="R3-family.dc.html" class="row" style="margin-top: 12px; min-height: 50px; background: #1E1F23">
+      <span aria-hidden="true" style="display: flex"><span class="av" style="background: #3A3C42; color: #F2F2F4; border: 2px solid #1E1F23; width: 24px; height: 24px">D</span><span class="av" style="background: #E8A33D; color: #2A1800; border: 2px solid #1E1F23; width: 24px; height: 24px; margin-left: -8px">S</span><span class="av" style="background: #7AA7FF; color: #08204A; border: 2px solid #1E1F23; width: 24px; height: 24px; margin-left: -8px">A</span></span>
+      <span style="flex: 1; display: flex; flex-direction: column"><span style="font-weight: 600; font-size: 14px">Family library</span><span style="font-size: 12px; color: #9A9CA3">Everyone sees every chat</span></span>
+    </a>
+    <div role="radiogroup" aria-label="Show chats from" style="display: flex; gap: 2px; padding: 2px; border-radius: 10px; background: #24262A; margin-top: 10px">
+      <button role="radio" aria-checked="true" class="seg" style="background: #45474D; color: #F2F2F4">Everyone</button>
+      <button role="radio" aria-checked="false" class="seg" style="background: transparent; color: #C7C8CD">Mine</button>
+      <button role="radio" aria-checked="false" class="seg" style="background: transparent; color: #C7C8CD">Images</button>
+    </div>
+    <div class="lbl">Today</div>
+    <a href="R4-ipad.dc.html" class="row" style="background: rgba(255,255,255,.07)"><span class="av" style="background: #3A3C42; color: #F2F2F4">D</span><span class="t">Systemd unit for llama-server</span></a>
+    <a href="R2-shared.dc.html" class="row"><span class="av" style="background: #E8A33D; color: #2A1800">S</span><span class="t">Dinners for next week</span></a>
+    <a href="R3-focused.dc.html" class="row"><span class="av" style="background: #7AA7FF; color: #08204A">A</span><span class="t">Science fair volcano ideas</span></a>
+    <a href="R2-image.dc.html" class="row"><span class="av" style="background: #3A3C42; color: #F2F2F4">D</span><span class="t">Rack diagram for the blog</span></a>
+    <div class="lbl">Yesterday</div>
+    <a href="R3-focused.dc.html" class="row"><span class="av" style="background: #E8A33D; color: #2A1800">S</span><span class="t">Spanish practice, ordering food</span></a>
+    <a href="R4-dictation.dc.html" class="row"><span class="av" style="background: #3A3C42; color: #F2F2F4">D</span><span class="t">Which whisper model to keep loaded</span></a>
+    <a href="R3-focused.dc.html" class="row"><span class="av" style="background: #3A3C42; color: #F2F2F4">D</span><span class="t">WSL2 disk keeps growing</span></a>
+    <span style="flex: 1"></span>
+    <div style="display: flex; align-items: center; gap: 10px; border-top: 1px solid #26282C; padding: 12px 10px 0">
+      <span style="width: 28px; height: 28px; border-radius: 14px; background: #3A3C42; font-size: 12px; font-weight: 700; display: flex; align-items: center; justify-content: center">D</span>
+      <span style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 14px; font-weight: 500">David</span><span style="font-size: 12px; color: #9A9CA3; display: flex; align-items: center; gap: 5px"><span style="width: 6px; height: 6px; border-radius: 3px; background: #34C759"></span>homelab · 10 models</span></span>
+      <a href="R3-settings.dc.html" aria-label="Settings" style="width: 34px; height: 34px; border-radius: 17px; color: #C7C8CD; display: flex; align-items: center; justify-content: center">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
+      </a>
+    </div>
+  </nav>
+
+  <main style="flex: 1; min-width: 0; position: relative">
+    <div style="position: absolute; top: 92px; left: 0; right: 0; display: flex; justify-content: center">
+      <div style="width: 680px; display: flex; flex-direction: column; gap: 16px; font-size: 17px; line-height: 25px">
+        <div style="align-self: flex-end; max-width: 460px; background: #26282C; border-radius: 22px; padding: 10px 16px">Write a systemd unit that restarts llama-server if it dies</div>
+        <p style="margin: 0">Save this as <code style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; background: #1C1D21; border-radius: 6px; padding: 1px 6px">/etc/systemd/system/llama-server.service</code>:</p>
+        <div style="border-radius: 14px; background: #17181B; border: 1px solid #23252A; overflow: hidden">
+          <div style="display: flex; align-items: center; justify-content: space-between; padding: 4px 6px 4px 14px; border-bottom: 1px solid #23252A">
+            <span style="font-size: 13px; color: #9A9CA3">ini</span>
+            <button class="ic" aria-label="Copy code"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg></button>
+          </div>
+          <pre style="margin: 0; padding: 12px 14px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; line-height: 20px; color: #E6E6E9; white-space: pre-wrap">[Unit]
+Description=llama.cpp server
+After=network-online.target
+
+[Service]
+ExecStart=/usr/local/bin/llama-server -m /models/qwen3-coder.gguf --port 8080
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target</pre>
+        </div>
+        <p style="margin: 0">Then run <code style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 15px; background: #1C1D21; border-radius: 6px; padding: 1px 6px">systemctl enable --now llama-server</code>. If it crashes, systemd starts it again after five seconds.</p>
+      </div>
+    </div>
+
+    <div style="position: absolute; top: 0; left: 0; right: 0; height: 90px; background: linear-gradient(#0E0F11 70%, rgba(14,15,17,0))"></div>
+    <div style="position: absolute; top: 24px; left: 20px; right: 20px; display: flex; align-items: center; justify-content: space-between">
+      <button class="glass" aria-label="Hide sidebar" style="width: 44px; height: 44px; border-radius: 22px; color: #F2F2F4; display: flex; align-items: center; justify-content: center; padding: 0">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+      </button>
+      <span style="font-size: 16px; font-weight: 600">Systemd unit for llama-server</span>
+      <a href="R4-ipad.dc.html" class="glass" aria-label="New chat" style="width: 44px; height: 44px; border-radius: 22px; color: #F2F2F4; display: flex; align-items: center; justify-content: center">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M18.5 2.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></svg>
+      </a>
+    </div>
+
+    <div style="position: absolute; bottom: 0; left: 0; right: 0; height: 150px; background: linear-gradient(rgba(14,15,17,0), #0E0F11 55%)"></div>
+    <div style="position: absolute; bottom: 24px; left: 0; right: 0; display: flex; justify-content: center">
+      <div class="glass" style="width: 680px; border-radius: 26px; padding: 12px 10px 10px; display: flex; flex-direction: column; gap: 10px; box-sizing: border-box">
+        <div style="padding: 0 8px; font-size: 17px; line-height: 24px; color: #7C7E86">Reply</div>
+        <div style="display: flex; align-items: center; gap: 8px">
+          <button aria-label="Attach or create" style="width: 36px; height: 36px; border-radius: 18px; border: 0; background: rgba(255,255,255,.08); color: #F2F2F4; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+          <a href="R3-modelmenu.dc.html" aria-label="Model: Qwen3 Coder. Change model" style="height: 36px; border-radius: 18px; background: rgba(255,255,255,.08); color: #F2F2F4; display: flex; align-items: center; gap: 7px; padding: 0 10px 0 5px; font-size: 15px; font-weight: 500; text-decoration: none">
+            <span style="width: 26px; height: 26px; border-radius: 8px; background: #3B2A17; color: #F0A050; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></span>
+            Qwen3 Coder
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9A9CA3" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+          </a>
+          <span style="flex: 1"></span>
+          <button aria-label="Dictate" style="width: 36px; height: 36px; border-radius: 18px; border: 0; background: transparent; color: #C7C8CD; display: flex; align-items: center; justify-content: center; padding: 0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+          <a href="R4-voice.dc.html" aria-label="Start live voice" style="width: 40px; height: 40px; border-radius: 20px; background: #F2F2F4; color: #0E0F11; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></a>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1180,"height":820}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

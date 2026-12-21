@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Share a chat or space</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F2F2F4}a:hover{color:#fff}
+button{font:inherit;cursor:pointer}
+.prow{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px}
+.sep{height:1px;background:#2C2E33;margin-left:58px}
+.av{width:32px;height:32px;border-radius:16px;font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.seg{flex:1;height:30px;border-radius:9px;border:0;font-size:14px;font-weight:600}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0E0F11; color: #F2F2F4; font-family: -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif">
+  <div aria-hidden="true" style="position: absolute; inset: 0; padding: 60px 20px; display: flex; flex-direction: column; gap: 14px; opacity: .3">
+    <div style="width: 44px; height: 44px; border-radius: 22px; background: #2C2E33"></div>
+  </div>
+  <div style="position: absolute; inset: 0; background: rgba(0,0,0,.5)"></div>
+
+  <div style="position: absolute; top: 92px; left: 0; right: 0; bottom: 0; background: #18191C; border-radius: 34px 34px 0 0; box-shadow: 0 -1px 0 rgba(255,255,255,.08); padding: 8px 16px 34px; box-sizing: border-box; display: flex; flex-direction: column; gap: 14px">
+    <div style="align-self: center; width: 36px; height: 5px; border-radius: 3px; background: #4A4C52"></div>
+    <div style="display: flex; align-items: flex-start; justify-content: space-between">
+      <div style="display: flex; flex-direction: column; gap: 2px; padding-left: 4px">
+        <h1 style="margin: 0; font-size: 22px; line-height: 28px; font-weight: 700">Share</h1>
+        <span style="font-size: 14px; color: #9A9CA3">Dinners for next week</span>
+      </div>
+      <a href="R2-shared.dc.html" aria-label="Close" style="width: 36px; height: 36px; border-radius: 18px; background: #2A2C31; color: #C7C8CD; display: flex; align-items: center; justify-content: center">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </a>
+    </div>
+
+    <div role="radiogroup" aria-label="What to share" style="display: flex; gap: 2px; padding: 2px; border-radius: 11px; background: #26282C">
+      <button role="radio" aria-checked="true" class="seg" style="background: #4A4C52; color: #F2F2F4">This chat</button>
+      <button role="radio" aria-checked="false" class="seg" style="background: transparent; color: #C7C8CD">Whole Family space</button>
+    </div>
+
+    <div style="background: #222327; border-radius: 16px; overflow: hidden">
+      <div class="prow"><span class="av" style="background: #3A3C42; color: #F2F2F4">D</span><span style="flex: 1">You</span><span style="font-size: 14px; color: #9A9CA3">Owner</span></div>
+      <div class="sep"></div>
+      <div class="prow"><span class="av" style="background: #E8A33D; color: #2A1800">S</span><span style="flex: 1">Sam</span><span style="font-size: 14px; color: #9A9CA3">Can reply</span></div>
+      <div class="sep"></div>
+      <div class="prow"><span class="av" style="background: #7AA7FF; color: #08204A">A</span><span style="flex: 1; display: flex; flex-direction: column"><span>Alex</span><span style="font-size: 13px; color: #9A9CA3">Invited, not joined yet</span></span><span style="font-size: 14px; color: #9A9CA3">Can reply</span></div>
+    </div>
+
+    <div style="display: flex; align-items: center; justify-content: space-between; padding: 0 4px">
+      <span style="font-size: 16px">Others can</span>
+      <div role="radiogroup" aria-label="Permission" style="display: flex; gap: 2px; padding: 2px; border-radius: 11px; background: #26282C; width: 190px">
+        <button role="radio" aria-checked="true" class="seg" style="background: #4A4C52; color: #F2F2F4">Reply</button>
+        <button role="radio" aria-checked="false" class="seg" style="background: transparent; color: #C7C8CD">Only read</button>
+      </div>
+    </div>
+
+    <div style="background: #222327; border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 10px">
+      <div style="display: flex; gap: 12px; align-items: flex-start">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#C7C8CD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0; margin-top: 1px"><path d="M7 18a5 5 0 1 1 .9-9.9A6 6 0 0 1 19 10a4 4 0 0 1-1 7.9z"/></svg>
+        <span style="font-size: 14px; line-height: 20px; color: #C7C8CD">The chat syncs through your iCloud. No other server sees it. Replies run on homelab, so Sam and Alex need access to it too.</span>
+      </div>
+      <button style="height: 40px; border-radius: 12px; border: 0; background: #2E3035; color: #F2F2F4; display: flex; align-items: center; justify-content: space-between; padding: 0 12px; font-size: 15px; font-weight: 500">
+        Share homelab on Tailscale
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#9A9CA3" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </button>
+    </div>
+
+    <p style="margin: 0 4px; font-size: 13px; line-height: 18px; color: #8E9097">Your API key and server settings are never shared.</p>
+
+    <span style="flex: 1"></span>
+    <button style="height: 52px; border-radius: 26px; border: 0; background: #F2F2F4; color: #0E0F11; font-size: 17px; font-weight: 600">Invite people</button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

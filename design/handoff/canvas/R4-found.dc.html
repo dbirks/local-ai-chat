@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>What homelab offers</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+body{margin:0}
+a{color:#F2F2F4}a:hover{color:#fff}
+button{font:inherit;cursor:pointer}
+.card{background:#1C1D20;border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 14px;box-sizing:border-box;border-bottom:1px solid #2A2C31}
+.tile{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.id{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:#8E9097;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0E0F11; color: #F2F2F4; font-family: -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif; padding: 78px 16px 34px; box-sizing: border-box; display: flex; flex-direction: column">
+
+  <div style="display: flex; flex-direction: column; gap: 6px; padding: 0 4px">
+    <span style="display: flex; align-items: center; gap: 6px; font-size: 14px; color: #34C759; font-weight: 600"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>Connected · 38 ms</span>
+    <h1 style="margin: 0; font-size: 28px; line-height: 34px; font-weight: 700; letter-spacing: -0.3px">homelab is ready</h1>
+    <p style="margin: 0; font-size: 15px; line-height: 21px; color: #A6A8AE">Here’s what it offers. Only these show up in the app.</p>
+  </div>
+
+  <div class="card" style="margin-top: 18px">
+    <sc-for list="{{caps}}" as="c" hint-placeholder-count="5">
+      <div class="row">
+        <span class="tile" style="background: {{c.bg}}; color: {{c.fg}}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.icon}}"/></svg></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 16px">{{c.name}}</span><span class="id">{{c.detail}}</span></span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34C759" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Found"><path d="M5 12l5 5 9-10"/></svg>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="font-size: 13px; color: #8E9097; padding: 0 4px; margin: 16px 0 6px">Suggested names</div>
+  <div class="card">
+    <sc-for list="{{names}}" as="n" hint-placeholder-count="3">
+      <div class="row">
+        <span class="tile" style="background: {{n.bg}}; color: {{n.fg}}"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.icon}}"/></svg></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 16px; font-weight: 600">{{n.name}}</span><span class="id">{{n.id}}</span></span>
+        <a href="R3-model-edit.dc.html" style="font-size: 15px; color: #C7C8CD; text-decoration: none; padding: 8px 2px">Edit</a>
+      </div>
+    </sc-for>
+  </div>
+  <p style="margin: 8px 4px 0; font-size: 13px; line-height: 18px; color: #8E9097">+ 2 more. Change any name or icon later in Settings › Models.</p>
+
+  <span style="flex: 1"></span>
+  <a href="R3-focused.dc.html" style="height: 52px; border-radius: 26px; background: #F2F2F4; color: #0E0F11; font-size: 17px; font-weight: 600; display: flex; align-items: center; justify-content: center; text-decoration: none">Start chatting</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const I = {
+      chat: 'M4 5h16a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H9l-5 4V6a1 1 0 0 1 1-1z',
+      mic: 'M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3',
+      speaker: 'M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7',
+      wave: 'M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4',
+      image: 'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM21 16l-5-5-9 9M9 8a2 2 0 1 0 0 4a2 2 0 1 0 0-4z',
+      sparkle: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z',
+      code: 'M8 8l-4 4 4 4M16 8l4 4-4 4',
+      eye: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z'
+    };
+    return {
+      caps: [
+        { name: 'Chat', detail: '5 models', icon: I.chat, bg: '#2A2C31', fg: '#C7C8CD' },
+        { name: 'Dictation', detail: 'whisper-large-v3-turbo', icon: I.mic, bg: '#1B2A44', fg: '#7AA7FF' },
+        { name: 'Read aloud', detail: 'kokoro-82m-v1.0', icon: I.speaker, bg: '#1B2A44', fg: '#7AA7FF' },
+        { name: 'Live voice', detail: 'ultravox-v0_5-llama-3_1-8b', icon: I.wave, bg: '#173B36', fg: '#5EE0B4' },
+        { name: 'Images', detail: 'flux.1-schnell-q8_0', icon: I.image, bg: '#3B2A17', fg: '#F0A050' }
+      ],
+      names: [
+        { name: 'Qwen3 27B', id: 'qwen3-27b-instruct-2507-q4_k_m', icon: I.sparkle, bg: '#2E2547', fg: '#B79CFF' },
+        { name: 'Qwen3 Coder', id: 'qwen3-coder-30b-a3b-instruct-q5_k_m', icon: I.code, bg: '#3B2A17', fg: '#F0A050' },
+        { name: 'Gemma 3 27B', id: 'gemma-3-27b-it-qat-q4_0', icon: I.eye, bg: '#173B36', fg: '#5EE0B4' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

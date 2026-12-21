@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings Models</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+body{margin:0}
+a{color:#F2F2F4}a:hover{color:#fff}
+button{font:inherit;cursor:pointer}
+.card{background:#1C1D20;border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;min-height:52px;padding:0 14px;color:#F2F2F4;text-decoration:none;box-sizing:border-box;border-bottom:1px solid #2A2C31}
+.tile{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.id{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:11px;color:#8E9097;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lbl{font-size:13px;color:#8E9097;padding:0 16px;margin:16px 0 6px}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0E0F11; color: #F2F2F4; font-family: -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif; padding: 58px 16px 34px; box-sizing: border-box">
+
+  <div style="display: flex; align-items: center; justify-content: space-between">
+    <a href="R3-settings.dc.html" aria-label="Back to Settings" style="width: 44px; height: 44px; border-radius: 22px; background: #24262A; border: 1px solid rgba(255,255,255,.1); color: #F2F2F4; display: flex; align-items: center; justify-content: center; box-sizing: border-box">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
+    </a>
+    <button aria-label="Refresh model list" style="width: 44px; height: 44px; border-radius: 22px; background: #24262A; border: 1px solid rgba(255,255,255,.1); color: #F2F2F4; display: flex; align-items: center; justify-content: center; padding: 0">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+    </button>
+  </div>
+  <h1 style="margin: 10px 4px 2px; font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: -0.4px">Models</h1>
+  <div style="margin: 0 4px; font-size: 14px; color: #9A9CA3">10 found on homelab · checked just now</div>
+
+  <div class="lbl">Chat</div>
+  <div class="card">
+    <sc-for list="{{chat}}" as="m" hint-placeholder-count="5">
+      <a href="R3-model-edit.dc.html" class="row">
+        <span class="tile" style="background: {{m.bg}}; color: {{m.fg}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"/></svg></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{m.name}}</span><span class="id">{{m.id}}</span></span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7C7E86" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex-shrink: 0"><path d="M9 6l6 6-6 6"/></svg>
+      </a>
+    </sc-for>
+  </div>
+
+  <div class="lbl">Voice and images</div>
+  <div class="card">
+    <sc-for list="{{media}}" as="m" hint-placeholder-count="4">
+      <a href="R3-model-edit.dc.html" class="row">
+        <span class="tile" style="background: {{m.bg}}; color: {{m.fg}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"/></svg></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px"><span style="font-size: 16px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{m.name}}</span><span class="id">{{m.id}}</span></span>
+        <span style="font-size: 13px; color: #9A9CA3; flex-shrink: 0">{{m.kind}}</span>
+      </a>
+    </sc-for>
+  </div>
+
+  <div class="card" style="margin-top: 16px">
+    <div class="row" style="border-bottom: 0; min-height: 46px"><span style="flex: 1; font-size: 16px">Hidden</span><span style="font-size: 15px; color: #9A9CA3">1 embedding model</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#7C7E86" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const I = {
+      robot: 'M8 7h8a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4zM12 7V4M12 3h.01M9 13h.01M15 13h.01',
+      sparkle: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z',
+      eye: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z',
+      leaf: 'M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l8-8',
+      code: 'M8 8l-4 4 4 4M16 8l4 4-4 4',
+      mic: 'M9 6a3 3 0 0 1 6 0v5a3 3 0 0 1-6 0zM5 11a7 7 0 0 0 14 0M12 18v3',
+      speaker: 'M11 5 6 9H3v6h3l5 4zM15.5 8.5a5 5 0 0 1 0 7',
+      wave: 'M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4',
+      image: 'M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM21 16l-5-5-9 9M9 8a2 2 0 1 0 0 4a2 2 0 1 0 0-4z'
+    };
+    return {
+      chat: [
+        { name: 'Qwen3 27B', id: 'qwen3-27b-instruct-2507-q4_k_m', icon: I.sparkle, bg: '#2E2547', fg: '#B79CFF' },
+        { name: 'Qwen3 Coder', id: 'qwen3-coder-30b-a3b-instruct-q5_k_m', icon: I.code, bg: '#3B2A17', fg: '#F0A050' },
+        { name: 'Gemma 3 27B', id: 'gemma-3-27b-it-qat-q4_0', icon: I.eye, bg: '#173B36', fg: '#5EE0B4' },
+        { name: 'Llama 3.3 70B', id: 'llama-3.3-70b-instruct-iq3_xxs', icon: I.leaf, bg: '#22361F', fg: '#8FD16A' },
+        { name: 'mistral-small-3.2-24b-instruct-2506-q4_k_m', id: 'Tap to name it', icon: I.robot, bg: '#2A2C31', fg: '#C7C8CD' }
+      ],
+      media: [
+        { name: 'Whisper Turbo', id: 'whisper-large-v3-turbo', icon: I.mic, bg: '#1B2A44', fg: '#7AA7FF', kind: 'Dictation' },
+        { name: 'Kokoro', id: 'kokoro-82m-v1.0', icon: I.speaker, bg: '#1B2A44', fg: '#7AA7FF', kind: 'Read aloud' },
+        { name: 'Ultravox', id: 'ultravox-v0_5-llama-3_1-8b', icon: I.wave, bg: '#173B36', fg: '#5EE0B4', kind: 'Live voice' },
+        { name: 'Flux Schnell', id: 'flux.1-schnell-q8_0', icon: I.image, bg: '#3B2A17', fg: '#F0A050', kind: 'Images' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

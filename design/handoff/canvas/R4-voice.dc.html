@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live voice</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F2F2F4}a:hover{color:#fff}
+.glass{background:rgba(44,46,51,.55);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 30px rgba(0,0,0,.4)}
+button{font:inherit;cursor:pointer}
+@keyframes breathe{from{transform:scale(1)}to{transform:scale(1.06)}}
+.orb{animation:breathe 1.1s ease-in-out infinite alternate}
+@keyframes ring{from{transform:scale(.96);opacity:1}to{transform:scale(1.04);opacity:.6}}
+.ring{animation:ring 1.1s ease-in-out infinite alternate}
+@media (prefers-reduced-motion: reduce){.orb,.ring{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #050506; color: #F2F2F4; font-family: -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif">
+
+  <div style="position: absolute; top: 58px; left: 16px; right: 16px; display: flex; align-items: center; justify-content: space-between">
+    <div class="glass" style="height: 40px; border-radius: 20px; display: flex; align-items: center; gap: 8px; padding: 0 14px 0 6px; font-size: 15px; font-weight: 600">
+      <span style="width: 28px; height: 28px; border-radius: 8px; background: #173B36; color: #5EE0B4; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></span>
+      Ultravox
+    </div>
+    <a href="R4-dictation.dc.html" class="glass" aria-label="Show transcript" style="height: 40px; border-radius: 20px; display: flex; align-items: center; gap: 6px; padding: 0 14px; font-size: 15px; font-weight: 500; text-decoration: none">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+      Transcript
+    </a>
+  </div>
+
+  <div aria-hidden="true" style="position: absolute; top: 170px; left: 50%; width: 280px; height: 280px; margin-left: -140px; display: flex; align-items: center; justify-content: center">
+    <span class="ring" style="position: absolute; inset: 0; border-radius: 140px; background: rgba(255,255,255,.045)"></span>
+    <span class="ring" style="position: absolute; inset: 30px; border-radius: 110px; background: rgba(255,255,255,.07)"></span>
+    <span class="orb" style="width: 160px; height: 160px; border-radius: 80px; background: #E9EAEE; box-shadow: inset 0 -18px 40px rgba(0,0,0,.18), 0 0 60px rgba(255,255,255,.18)"></span>
+  </div>
+
+  <div style="position: absolute; top: 480px; left: 28px; right: 28px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+    <div role="status" style="font-size: 15px; font-weight: 600; color: #F2F2F4">Speaking</div>
+    <p style="margin: 0; font-size: 20px; line-height: 28px; color: #C7C8CD">Keep large-v3-turbo loaded. On the 5090 you won’t notice the wait, and it’s accurate enough for dictation…</p>
+    <div style="font-size: 13px; color: #7C7E86">Just start talking to interrupt</div>
+  </div>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 56px; display: flex; justify-content: center; align-items: center; gap: 28px">
+    <button class="glass" aria-label="Mute microphone" style="width: 64px; height: 64px; border-radius: 32px; color: #F2F2F4; display: flex; align-items: center; justify-content: center; padding: 0">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+    </button>
+    <a href="R4-dictation.dc.html" aria-label="End live voice" style="width: 72px; height: 72px; border-radius: 36px; background: #FF453A; color: #fff; display: flex; align-items: center; justify-content: center">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </a>
+    <button class="glass" aria-label="Pause" style="width: 64px; height: 64px; border-radius: 32px; color: #F2F2F4; display: flex; align-items: center; justify-content: center; padding: 0">
+      <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="5" height="16" rx="1.5" fill="currentColor"/><rect x="14" y="4" width="5" height="16" rx="1.5" fill="currentColor"/></svg>
+    </button>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

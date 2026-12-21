@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Model menu with icons</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+body{margin:0}
+a{color:#F2F2F4}a:hover{color:#fff}
+.glass{background:rgba(44,46,51,.55);backdrop-filter:blur(24px) saturate(170%);-webkit-backdrop-filter:blur(24px) saturate(170%);border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 10px 30px rgba(0,0,0,.4)}
+button{font:inherit;cursor:pointer}
+.mi{width:100%;min-height:54px;border:0;background:transparent;color:#F2F2F4;display:flex;align-items:center;gap:12px;padding:6px 14px;text-align:left;font-size:16px;text-decoration:none;box-sizing:border-box}
+.tile{width:32px;height:32px;border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #0E0F11; color: #F2F2F4; font-family: -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif">
+
+  <div style="position: absolute; top: 190px; left: 32px; right: 32px; text-align: center; font-size: 26px; line-height: 32px; font-weight: 600; color: #C7C8CD">What’s on your mind?</div>
+  <div style="position: absolute; inset: 0; background: rgba(0,0,0,.5)"></div>
+
+  <div class="glass" role="menu" aria-label="Choose model" style="position: absolute; left: 12px; right: 12px; bottom: 166px; border-radius: 24px; padding: 6px 0; background: rgba(40,42,47,.88)">
+    <div style="padding: 8px 16px 4px; font-size: 13px; color: #9A9CA3">Chat models on homelab</div>
+    <sc-for list="{{models}}" as="m" hint-placeholder-count="5">
+      <a href="R3-focused.dc.html" class="mi" role="menuitem">
+        <span class="tile" style="background: {{m.bg}}; color: {{m.fg}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{m.icon}}"/></svg></span>
+        <span style="flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px">
+          <span style="font-weight: {{m.weight}}; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{m.name}}</span>
+          <span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; color: #8E9097; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{m.id}}</span>
+        </span>
+        <sc-if value="{{m.current}}" hint-placeholder-val="{{false}}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F2F2F4" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Current" style="flex-shrink: 0"><path d="M5 12l5 5 9-10"/></svg></sc-if>
+      </a>
+    </sc-for>
+    <div style="height: 1px; background: rgba(255,255,255,.1); margin: 4px 0"></div>
+    <a href="R3-models.dc.html" class="mi" role="menuitem" style="min-height: 46px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C7C8CD" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16z"/></svg>
+      <span style="flex: 1">Edit names and icons</span>
+    </a>
+    <a href="A-models.dc.html" class="mi" role="menuitem" style="min-height: 46px">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C7C8CD" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+      <span style="flex: 1">Voice, dictation and images</span>
+    </a>
+  </div>
+
+  <div class="glass" style="position: absolute; left: 12px; right: 12px; bottom: 34px; border-radius: 26px; padding: 12px 10px 10px 10px; display: flex; flex-direction: column; gap: 10px">
+    <div style="padding: 0 8px; font-size: 17px; line-height: 24px; color: #F2F2F4">Write a systemd unit that restarts llama-server if it dies</div>
+    <div style="display: flex; align-items: center; gap: 8px">
+      <button aria-label="Attach or create" style="width: 36px; height: 36px; border-radius: 18px; border: 0; background: rgba(255,255,255,.08); color: #F2F2F4; display: flex; align-items: center; justify-content: center; padding: 0; flex-shrink: 0">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      </button>
+      <button aria-expanded="true" aria-label="Model: Qwen3 Coder" style="height: 36px; border-radius: 18px; border: 0; background: #F2F2F4; color: #0E0F11; display: flex; align-items: center; gap: 7px; padding: 0 10px 0 5px; font-size: 15px; font-weight: 600">
+        <span style="width: 26px; height: 26px; border-radius: 8px; background: #3B2A17; color: #F0A050; display: flex; align-items: center; justify-content: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4"/></svg></span>
+        Qwen3 Coder
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg>
+      </button>
+      <span style="flex: 1"></span>
+      <button aria-label="Send" style="width: 40px; height: 40px; border-radius: 20px; border: 0; background: #F2F2F4; color: #0E0F11; display: flex; align-items: center; justify-content: center; padding: 0">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const I = {
+      robot: 'M8 7h8a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4zM12 7V4M12 3h.01M9 13h.01M15 13h.01',
+      sparkle: 'M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z',
+      eye: 'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z',
+      leaf: 'M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l8-8',
+      code: 'M8 8l-4 4 4 4M16 8l4 4-4 4'
+    };
+    return { models: [
+      { name: 'Qwen3 27B', id: 'qwen3-27b-instruct-2507-q4_k_m', icon: I.sparkle, bg: '#2E2547', fg: '#B79CFF', weight: 400, current: false },
+      { name: 'Qwen3 Coder', id: 'qwen3-coder-30b-a3b-instruct-q5_k_m', icon: I.code, bg: '#3B2A17', fg: '#F0A050', weight: 600, current: true },
+      { name: 'Gemma 3 27B', id: 'gemma-3-27b-it-qat-q4_0', icon: I.eye, bg: '#173B36', fg: '#5EE0B4', weight: 400, current: false },
+      { name: 'Llama 3.3 70B', id: 'llama-3.3-70b-instruct-iq3_xxs', icon: I.leaf, bg: '#22361F', fg: '#8FD16A', weight: 400, current: false },
+      { name: 'mistral-small-3.2-24b-instruct-2506-q4_k_m', id: 'Not renamed yet', icon: I.robot, bg: '#2A2C31', fg: '#C7C8CD', weight: 400, current: false }
+    ] };
+  }
+}
+</script>
+</body>
+</html>

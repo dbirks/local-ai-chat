@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Adaptive composer states</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+body{margin:0}
+a{color:#F2F2F4}a:hover{color:#fff}
+button{font:inherit;cursor:pointer}
+.strip{background:#0E0F11;border:1px solid #23252A;border-radius:24px;height:84px;padding:0 12px;display:flex;align-items:center;gap:8px;box-sizing:border-box}
+.cap{flex:1;min-width:0;height:52px;border-radius:26px;background:#24262A;border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);display:flex;align-items:center;padding:0 6px 0 18px;gap:6px;font-size:17px;color:#7C7E86;box-sizing:border-box}
+.typed{color:#F2F2F4;white-space:nowrap;overflow:hidden}
+.circ{width:52px;height:52px;border-radius:26px;background:#24262A;border:1px solid rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.14);color:#F2F2F4;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0}
+.solid{width:52px;height:52px;border-radius:26px;border:0;background:#F2F2F4;color:#0E0F11;display:flex;align-items:center;justify-content:center;padding:0;flex-shrink:0}
+.mic{width:40px;height:40px;border:0;background:transparent;color:#C7C8CD;display:flex;align-items:center;justify-content:center;padding:0;border-radius:20px;flex-shrink:0}
+.lbl{display:flex;flex-direction:column;gap:6px}
+</style>
+</helmet>
+<div style="width: 1330px; height: 780px; box-sizing: border-box; padding: 48px 56px; background: #16171A; color: #F2F2F4; font-family: -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif; display: flex; flex-direction: column; gap: 28px">
+
+  <div style="display: flex; flex-direction: column; gap: 8px">
+    <h1 style="margin: 0; font-size: 32px; line-height: 38px; font-weight: 700; letter-spacing: -0.4px">Adaptive composer</h1>
+    <p style="margin: 0; font-size: 16px; line-height: 23px; color: #A6A8AE; max-width: 900px">A control appears only when homelab offers the capability behind it. One rule keeps it calm: with an empty field the right-hand button is Live voice; as soon as you type, it becomes Send.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: 340px 390px 390px; column-gap: 40px; row-gap: 22px; align-items: center">
+    <div></div>
+    <div style="font-size: 13px; font-weight: 600; color: #9A9CA3; text-transform: uppercase; letter-spacing: .4px">Empty field</div>
+    <div style="font-size: 13px; font-weight: 600; color: #9A9CA3; text-transform: uppercase; letter-spacing: .4px">Typing</div>
+
+    <div class="lbl"><div style="font-size: 17px; font-weight: 600">1 · Text only</div><div style="font-size: 14px; line-height: 20px; color: #A6A8AE">Just the field. No Send until there is something to send.</div></div>
+    <div class="strip"><div class="cap">Ask anything</div></div>
+    <div class="strip"><div class="cap"><span class="typed" style="flex: 1">How do I rotate Tailscale k</span></div><button class="solid" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+
+    <div class="lbl"><div style="font-size: 17px; font-weight: 600">2 · Text + dictation</div><div style="font-size: 14px; line-height: 20px; color: #A6A8AE">Mic sits inside the field, because it fills the field.</div></div>
+    <div class="strip"><div class="cap"><span style="flex: 1">Ask anything</span><button class="mic" aria-label="Dictate"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div></div>
+    <div class="strip"><div class="cap"><span class="typed" style="flex: 1">How do I rotate Tailscale</span><button class="mic" aria-label="Dictate"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div><button class="solid" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+
+    <div class="lbl"><div style="font-size: 17px; font-weight: 600">3 · + Image generation</div><div style="font-size: 14px; line-height: 20px; color: #A6A8AE">“+” appears for images or attachments. Its menu holds Create image, Photo, File.</div></div>
+    <div class="strip"><button class="circ" aria-label="Attach or create"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="cap"><span style="flex: 1">Ask anything</span><button class="mic" aria-label="Dictate"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div></div>
+    <div class="strip"><button class="circ" aria-label="Attach or create"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="cap" style="padding-left: 6px"><span style="height: 34px; border-radius: 17px; background: rgba(242,242,244,.12); color: #F2F2F4; display: flex; align-items: center; padding: 0 10px; font-size: 14px; font-weight: 600; flex-shrink: 0">Image</span><span class="typed" style="flex: 1; white-space: nowrap; overflow: hidden">Isometric rack</span></div><button class="solid" aria-label="Create image"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+
+    <div class="lbl"><div style="font-size: 17px; font-weight: 600">4 · Text + live voice</div><div style="font-size: 14px; line-height: 20px; color: #A6A8AE">Empty field: the solid button opens Live voice. Typing morphs it into Send.</div></div>
+    <div class="strip"><div class="cap">Ask anything</div><button class="solid" aria-label="Start live voice"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></button></div>
+    <div class="strip"><div class="cap"><span class="typed" style="flex: 1">How do I rotate Tailscale k</span></div><button class="solid" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+
+    <div class="lbl"><div style="font-size: 17px; font-weight: 600">5 · Everything on</div><div style="font-size: 14px; line-height: 20px; color: #A6A8AE">Never more than three things in the row: +, the field (with mic), one solid button.</div></div>
+    <div class="strip"><button class="circ" aria-label="Attach or create"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="cap"><span style="flex: 1">Ask anything</span><button class="mic" aria-label="Dictate"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div><button class="solid" aria-label="Start live voice"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 10v4M8 7v10M12 4v16M16 7v10M20 10v4"/></svg></button></div>
+    <div class="strip"><button class="circ" aria-label="Attach or create"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><div class="cap"><span class="typed" style="flex: 1; white-space: nowrap; overflow: hidden">How do I rot</span><button class="mic" aria-label="Dictate"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button></div><button class="solid" aria-label="Send"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1330,"height":780}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

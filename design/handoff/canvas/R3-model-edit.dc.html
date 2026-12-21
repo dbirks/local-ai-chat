@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Edit a model</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+body{margin:0}
+a{color:#F2F2F4}a:hover{color:#fff}
+button{font:inherit;cursor:pointer}
+.card{background:#222327;border-radius:16px;overflow:hidden}
+.row{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 14px;box-sizing:border-box;border-bottom:1px solid #2C2E33;font-size:16px}
+.lbl{font-size:13px;color:#8E9097;padding:0 4px;margin:14px 0 6px}
+.cell{height:46px;border-radius:12px;border:0;display:flex;align-items:center;justify-content:center;padding:0}
+.sw{width:32px;height:32px;border-radius:16px;border:0;padding:0}
+.tog{width:48px;height:29px;border-radius:15px;border:0;padding:2px;display:flex;flex-shrink:0;box-sizing:border-box}
+.knob{width:25px;height:25px;border-radius:13px;background:#fff}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #000; color: #F2F2F4; font-family: -apple-system, 'SF Pro Text', Inter, system-ui, sans-serif">
+  <div style="position: absolute; top: 46px; left: 10px; right: 10px; height: 30px; border-radius: 34px 34px 0 0; background: #1C1D20; opacity: .6"></div>
+
+  <div style="position: absolute; top: 56px; left: 0; right: 0; bottom: 0; background: #18191C; border-radius: 34px 34px 0 0; padding: 8px 16px 34px; box-sizing: border-box; display: flex; flex-direction: column">
+    <div style="align-self: center; width: 36px; height: 5px; border-radius: 3px; background: #4A4C52"></div>
+    <div style="display: flex; align-items: center; justify-content: space-between; height: 44px; margin-top: 4px">
+      <a href="R3-models.dc.html" style="font-size: 17px; color: #C7C8CD; text-decoration: none; padding: 8px 4px">Cancel</a>
+      <span style="font-size: 17px; font-weight: 600">Edit model</span>
+      <a href="R3-models.dc.html" style="font-size: 17px; font-weight: 600; color: #F2F2F4; text-decoration: none; padding: 8px 4px">Save</a>
+    </div>
+
+    <div style="display: flex; flex-direction: column; align-items: center; gap: 8px; margin: 8px 0 14px">
+      <span style="width: 64px; height: 64px; border-radius: 18px; background: #1B2A44; color: #7AA7FF; display: flex; align-items: center; justify-content: center"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+      <span style="font-size: 18px; font-weight: 600">Mistral Small 3.2</span>
+    </div>
+
+    <div class="card">
+      <label class="row"><span style="width: 64px; color: #9A9CA3; font-size: 15px">Name</span><input value="Mistral Small 3.2" aria-label="Display name" style="flex: 1; min-width: 0; width: 0; background: transparent; border: 0; outline: none; color: #F2F2F4; font: inherit; font-size: 16px"></label>
+      <div class="row" style="border-bottom: 0"><span style="width: 64px; color: #9A9CA3; font-size: 15px">ID</span><span style="flex: 1; min-width: 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #A6A8AE; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">mistral-small-3.2-24b-instruct-2506-q4_k_m</span></div>
+    </div>
+
+    <div class="lbl">Icon</div>
+    <div class="card" style="padding: 10px; display: flex; flex-direction: column; gap: 10px">
+      <div role="radiogroup" aria-label="Icon" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px">
+        <sc-for list="{{icons}}" as="ic" hint-placeholder-count="10">
+          <button class="cell" role="radio" aria-checked="{{ic.on}}" aria-label="{{ic.label}}" style="background: {{ic.bg}}; color: {{ic.fg}}; box-shadow: {{ic.ring}}"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ic.d}}"/></svg></button>
+        </sc-for>
+      </div>
+      <div role="radiogroup" aria-label="Color" style="display: flex; justify-content: space-between; padding: 0 6px">
+        <sc-for list="{{colors}}" as="c" hint-placeholder-count="6">
+          <button class="sw" role="radio" aria-checked="{{c.on}}" aria-label="{{c.label}}" style="background: {{c.fg}}; box-shadow: {{c.ring}}"></button>
+        </sc-for>
+      </div>
+    </div>
+
+    <div class="lbl">What it can do</div>
+    <div class="card">
+      <div class="row"><span style="flex: 1; display: flex; flex-direction: column"><span>Vision</span><span style="font-size: 12px; color: #8E9097">Set by you</span></span><button class="tog" role="switch" aria-checked="true" aria-label="Vision" style="background: #34C759; justify-content: flex-end"><span class="knob"></span></button></div>
+      <div class="row"><span style="flex: 1; display: flex; flex-direction: column"><span>Tools</span><span style="font-size: 12px; color: #8E9097">Found on homelab</span></span><button class="tog" role="switch" aria-checked="true" aria-label="Tools" style="background: #34C759; justify-content: flex-end"><span class="knob"></span></button></div>
+      <div class="row"><span style="flex: 1">Reasoning</span><button class="tog" role="switch" aria-checked="false" aria-label="Reasoning" style="background: #3A3C42; justify-content: flex-start"><span class="knob"></span></button></div>
+      <div class="row" style="border-bottom: 0"><span style="flex: 1">Hide from the model menu</span><button class="tog" role="switch" aria-checked="false" aria-label="Hide from the model menu" style="background: #3A3C42; justify-content: flex-start"><span class="knob"></span></button></div>
+    </div>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const sel = 'bolt';
+    const list = [
+      ['robot','Robot (default)','M8 7h8a4 4 0 0 1 4 4v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4v-4a4 4 0 0 1 4-4zM12 7V4M12 3h.01M9 13h.01M15 13h.01'],
+      ['sparkle','Sparkle','M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z'],
+      ['eye','Eye','M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6z'],
+      ['code','Code','M8 8l-4 4 4 4M16 8l4 4-4 4'],
+      ['bolt','Bolt','M13 2 4 14h7l-1 8 9-12h-7z'],
+      ['leaf','Leaf','M5 19c0-9 6-14 15-14 0 9-5 15-14 15M5 19l8-8'],
+      ['cube','Cube','M12 2l9 5v10l-9 5-9-5V7zM12 22V12M21 7l-9 5-9-5'],
+      ['mountain','Mountain','M3 20 9 9l4 6 3-4 5 9z'],
+      ['flame','Flame','M12 3c3 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-5 3-7 1 2 2 3 3 3 0-3-1-5 0-7z'],
+      ['photo','Choose a photo','M4 7h3l2-3h6l2 3h3a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1zM12 10a3.5 3.5 0 1 0 0 7a3.5 3.5 0 1 0 0-7z']
+    ];
+    const icons = list.map(([k, label, d]) => {
+      const on = k === sel;
+      return { label, d, on: on ? 'true' : 'false', bg: on ? '#1B2A44' : '#2A2C31', fg: on ? '#7AA7FF' : '#C7C8CD', ring: on ? '0 0 0 2px #7AA7FF' : 'none' };
+    });
+    const cs = [['Gray','#C7C8CD'],['Purple','#B79CFF'],['Blue','#7AA7FF'],['Teal','#5EE0B4'],['Green','#8FD16A'],['Orange','#F0A050']];
+    const colors = cs.map(([label, fg]) => {
+      const on = label === 'Blue';
+      return { label, fg, on: on ? 'true' : 'false', ring: on ? '0 0 0 3px #222327, 0 0 0 5px #F2F2F4' : 'none' };
+    });
+    return { icons, colors };
+  }
+}
+</script>
+</body>
+</html>
