@@ -99,7 +99,7 @@ public struct ModelDescriptor: Codable, Equatable, Hashable, Sendable, Identifia
         self.ownedBy = ownedBy
         self.detectedCapabilities = detectedCapabilities
         self.capabilitySources = capabilitySources
-        contextWindow = contextWindow
+        self.contextWindow = contextWindow
     }
 
     // Enum-keyed dictionaries are encoded with stable raw-string keys. This
