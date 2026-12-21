@@ -1,0 +1,19 @@
+# Xcode and SwiftPM
+LocalAIChat.xcodeproj/
+.build/
+.swiftpm/
+DerivedData/
+build/
+*.ipa
+*.dSYM.zip
+
+# Test and screenshot output
+test-results/
+screenshots/
+fastlane/report.xml
+fastlane/Preview.html
+
+# macOS and Python
+.DS_Store
+__pycache__/
+*.pyc

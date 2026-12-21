@@ -1,0 +1,89 @@
+name: LocalAIChat
+
+options:
+  bundleIdPrefix: com.davidbirks
+  deploymentTarget:
+    iOS: "26.0"
+  xcodeVersion: "26.0"
+  createIntermediateGroups: true
+
+packages:
+  LocalAIChatCore:
+    path: Packages/LocalAIChatCore
+  textual:
+    url: https://github.com/gonzalezreal/textual.git
+    from: "0.5.0"
+  swift-snapshot-testing:
+    url: https://github.com/pointfreeco/swift-snapshot-testing.git
+    from: "1.19.7"
+
+targets:
+  LocalAIChat:
+    type: application
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources: [App]
+    dependencies:
+      - package: LocalAIChatCore
+        product: LACModels
+      - package: LocalAIChatCore
+        product: LANetworking
+      - package: LocalAIChatCore
+        product: LAPersistence
+      - package: LocalAIChatCore
+        product: LAAudio
+      - package: LocalAIChatCore
+        product: LAFeatureState
+      - package: textual
+        product: Textual
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.davidbirks.localaichat
+        MARKETING_VERSION: "0.1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
+        INFOPLIST_FILE: App/Info.plist
+        CODE_SIGN_ENTITLEMENTS: App/LocalAIChat.entitlements
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: "NO"
+
+  LocalAIChatTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources: [Tests/LocalAIChatTests]
+    dependencies:
+      - target: LocalAIChat
+      - package: LocalAIChatCore
+        product: LACModels
+      - package: swift-snapshot-testing
+        product: SnapshotTesting
+
+  LocalAIChatUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "26.0"
+    sources: [Tests/LocalAIChatUITests]
+    dependencies:
+      - target: LocalAIChat
+    settings:
+      base:
+        TEST_TARGET_NAME: LocalAIChat
+
+schemes:
+  LocalAIChat:
+    shared: true
+    build:
+      targets:
+        LocalAIChat: all
+        LocalAIChatTests: [test]
+        LocalAIChatUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets:
+        - LocalAIChatTests
+        - LocalAIChatUITests

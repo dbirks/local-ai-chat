@@ -1,0 +1,5 @@
+git_url(ENV.fetch("MATCH_GIT_URL", "git@github.com:dbirks/ios-certificates.git"))
+git_branch(ENV.fetch("MATCH_GIT_BRANCH", "master"))
+storage_mode("git")
+type("appstore")
+app_identifier(["com.davidbirks.localaichat"])
