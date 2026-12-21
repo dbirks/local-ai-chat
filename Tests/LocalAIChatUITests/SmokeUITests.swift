@@ -2,6 +2,7 @@ import Foundation
 import XCTest
 
 final class SmokeUITests: XCTestCase {
+    @MainActor
     func testSmokeHomeCapturesScreenshot() {
         continueAfterFailure = false
         let app = XCUIApplication()
@@ -20,11 +21,8 @@ final class SmokeUITests: XCTestCase {
             withIntermediateDirectories: true
         )
 
-        let screenshot = XCUIScreen().screenshot()
-        guard let png = screenshot.pngRepresentation else {
-            XCTFail("Could not capture the smoke-home screenshot")
-            return
-        }
+        let screenshot = XCUIScreen.main.screenshot()
+        let png = screenshot.pngRepresentation
 
         let url = directory.appendingPathComponent("smoke-home.png")
         do {
