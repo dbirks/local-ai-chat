@@ -60,6 +60,11 @@ targets:
         product: LACModels
       - package: swift-snapshot-testing
         product: SnapshotTesting
+    settings:
+      base:
+        GENERATE_INFOPLIST_FILE: "YES"
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
 
   LocalAIChatUITests:
     type: bundle.ui-testing
@@ -70,6 +75,9 @@ targets:
       - target: LocalAIChat
     settings:
       base:
+        GENERATE_INFOPLIST_FILE: "YES"
+        SWIFT_VERSION: "6.0"
+        SWIFT_STRICT_CONCURRENCY: complete
         TEST_TARGET_NAME: LocalAIChat
 
 schemes:
