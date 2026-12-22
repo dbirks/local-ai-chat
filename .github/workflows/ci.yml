@@ -148,7 +148,7 @@ jobs:
             -scheme LocalAIChat \
             -destination "$SIMULATOR_DESTINATION" \
             -only-testing:LocalAIChatUITests \
-            -disableConcurrentTesting \
+            -parallel-testing-enabled NO \
             -resultBundlePath test-results/ui.xcresult
       - name: Recover simulator screenshots
         if: always()
