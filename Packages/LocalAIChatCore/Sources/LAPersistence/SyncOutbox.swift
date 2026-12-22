@@ -162,7 +162,7 @@ extension DatabaseManager: SyncOutboxStore {
         limit: Int
     ) async throws -> [SyncOutboxEntry] {
         guard limit > 0 else { return [] }
-        return try dbWriter.read { db in
+        return try await dbWriter.read { db in
             let rows = try Row.fetchAll(
                 db,
                 sql: """
@@ -181,7 +181,7 @@ extension DatabaseManager: SyncOutboxStore {
 
     public func markDispatched(entryIDs: [Int64]) async throws {
         guard !entryIDs.isEmpty else { return }
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             for id in entryIDs {
                 try db.execute(
                     sql: "DELETE FROM sync_outbox WHERE id = :id",
@@ -192,7 +192,7 @@ extension DatabaseManager: SyncOutboxStore {
     }
 
     public func loadEngineState(for scopeKey: String) async throws -> Data? {
-        try dbWriter.read { db in
+        try await dbWriter.read { db in
             guard let row = try Row.fetchOne(
                 db,
                 sql: "SELECT state_data FROM sync_engine_state WHERE scope_key = :scopeKey",
@@ -206,7 +206,7 @@ extension DatabaseManager: SyncOutboxStore {
     }
 
     public func saveEngineState(_ data: Data, for scopeKey: String) async throws {
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             try db.execute(
                 sql: """
                 INSERT INTO sync_engine_state (scope_key, state_data, updated_at)
@@ -227,7 +227,7 @@ extension DatabaseManager: SyncOutboxStore {
     /// A small convenience for UI badges and tests; the sync protocol itself
     /// remains bounded to the four operations above.
     public func pendingEntryCount(for scope: SyncZoneScope) async throws -> Int {
-        try dbWriter.read { db in
+        try await dbWriter.read { db in
             guard let row = try Row.fetchOne(
                 db,
                 sql: "SELECT COUNT(*) AS count FROM sync_outbox WHERE zone_scope = :scope",

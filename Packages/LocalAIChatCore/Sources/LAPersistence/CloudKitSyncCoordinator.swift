@@ -1,6 +1,7 @@
 #if canImport(CloudKit)
 import CloudKit
 import Foundation
+import LACModels
 
 public enum CloudKitDatabaseScope: String, Sendable {
     case privateDB = "private"
@@ -178,13 +179,13 @@ public actor CloudKitSyncCoordinator: CKSyncEngineDelegate {
 
     // MARK: - CKSyncEngineDelegate
 
-    func nextFetchChangesOptions(
+    public func nextFetchChangesOptions(
         _ context: CKSyncEngine.FetchChangesContext,
         syncEngine: CKSyncEngine
     ) async -> CKSyncEngine.FetchChangesOptions {
         var options = context.options
         if syncEngine === sharedEngine {
-            options.scope = .zoneIDs(sharedZoneIDs)
+            options.scope = .zoneIDs(Array(sharedZoneIDs))
         } else {
             options.scope = .zoneIDs([
                 CKRecordZone.ID(zoneName: CloudKitSchema.familyLibraryZoneName),
@@ -194,7 +195,7 @@ public actor CloudKitSyncCoordinator: CKSyncEngineDelegate {
         return options
     }
 
-    func nextRecordZoneChangeBatch(
+    public func nextRecordZoneChangeBatch(
         _ context: CKSyncEngine.SendChangesContext,
         syncEngine: CKSyncEngine
     ) async -> CKSyncEngine.RecordZoneChangeBatch? {
@@ -218,7 +219,7 @@ public actor CloudKitSyncCoordinator: CKSyncEngineDelegate {
         }
     }
 
-    func handleEvent(_ event: CKSyncEngine.Event, syncEngine: CKSyncEngine) async {
+    public func handleEvent(_ event: CKSyncEngine.Event, syncEngine: CKSyncEngine) async {
         let scope = scope(for: syncEngine)
         switch event {
         case .stateUpdate(let event):

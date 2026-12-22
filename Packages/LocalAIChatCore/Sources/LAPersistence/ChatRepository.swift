@@ -34,7 +34,7 @@ public actor ChatRepository {
     // MARK: - Server profile
 
     public func loadServerProfile() async throws -> ServerProfile? {
-        try dbWriter.read { db in
+        try await dbWriter.read { db in
             guard let row = try Row.fetchOne(
                 db,
                 sql: "SELECT * FROM server_profiles WHERE singleton = 1"
@@ -46,19 +46,19 @@ public actor ChatRepository {
     }
 
     public func saveServerProfile(_ profile: ServerProfile) async throws {
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             try writeServerProfile(db, profile, enqueue: true)
         }
     }
 
     public func applyRemoteServerProfile(_ profile: ServerProfile) async throws {
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             try writeServerProfile(db, profile, enqueue: false)
         }
     }
 
     public func deleteServerProfile() async throws {
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             try db.execute(sql: "DELETE FROM server_profiles WHERE singleton = 1")
             try enqueueOutbox(
                 db,
@@ -73,7 +73,7 @@ public actor ChatRepository {
     }
 
     public func applyRemoteServerProfileDeletion() async throws {
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             try db.execute(sql: "DELETE FROM server_profiles WHERE singleton = 1")
         }
     }
@@ -81,7 +81,7 @@ public actor ChatRepository {
     // MARK: - Model customizations
 
     public func loadModelCustomizations() async throws -> [ModelCustomization] {
-        try dbWriter.read { db in
+        try await dbWriter.read { db in
             let rows = try Row.fetchAll(
                 db,
                 sql: "SELECT * FROM model_customizations ORDER BY updated_at DESC, raw_model_id ASC"
@@ -91,7 +91,7 @@ public actor ChatRepository {
     }
 
     public func loadModelCustomization(rawModelID: String) async throws -> ModelCustomization? {
-        try dbWriter.read { db in
+        try await dbWriter.read { db in
             guard let row = try Row.fetchOne(
                 db,
                 sql: "SELECT * FROM model_customizations WHERE raw_model_id = :rawModelID",
@@ -104,13 +104,13 @@ public actor ChatRepository {
     }
 
     public func saveModelCustomization(_ customization: ModelCustomization) async throws {
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             try writeModelCustomization(db, customization, enqueue: true)
         }
     }
 
     public func saveModelCustomizations(_ customizations: [ModelCustomization]) async throws {
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             for customization in customizations {
                 try writeModelCustomization(db, customization, enqueue: true)
             }
@@ -118,13 +118,13 @@ public actor ChatRepository {
     }
 
     public func applyRemoteModelCustomization(_ customization: ModelCustomization) async throws {
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             try writeModelCustomization(db, customization, enqueue: false)
         }
     }
 
     public func deleteModelCustomization(rawModelID: String) async throws {
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             try db.execute(
                 sql: "DELETE FROM model_customizations WHERE raw_model_id = :rawModelID",
                 arguments: persistenceArguments(["rawModelID": rawModelID])
@@ -142,7 +142,7 @@ public actor ChatRepository {
     }
 
     public func applyRemoteModelCustomizationDeletion(rawModelID: String) async throws {
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             try db.execute(
                 sql: "DELETE FROM model_customizations WHERE raw_model_id = :rawModelID",
                 arguments: persistenceArguments(["rawModelID": rawModelID])
@@ -159,7 +159,7 @@ public actor ChatRepository {
     }
 
     public func loadUserPreferences() async throws -> UserPreferences? {
-        try dbWriter.read { db in
+        try await dbWriter.read { db in
             guard let row = try Row.fetchOne(
                 db,
                 sql: "SELECT payload_json FROM user_preferences WHERE id = 1"
@@ -172,7 +172,7 @@ public actor ChatRepository {
     }
 
     public func savePreferences(_ preferences: UserPreferences) async throws {
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             try writeUserPreferences(db, preferences, enqueue: true)
         }
     }
@@ -182,7 +182,7 @@ public actor ChatRepository {
     }
 
     public func applyRemoteUserPreferences(_ preferences: UserPreferences) async throws {
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             try writeUserPreferences(db, preferences, enqueue: false)
         }
     }
@@ -192,7 +192,7 @@ public actor ChatRepository {
     }
 
     public func deletePreferences() async throws {
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             try db.execute(sql: "DELETE FROM user_preferences WHERE id = 1")
             try enqueueOutbox(
                 db,
@@ -207,7 +207,7 @@ public actor ChatRepository {
     }
 
     public func applyRemoteUserPreferencesDeletion() async throws {
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             try db.execute(sql: "DELETE FROM user_preferences WHERE id = 1")
         }
     }
@@ -219,7 +219,7 @@ public actor ChatRepository {
     }
 
     public func loadConversations(includingDeleted: Bool) async throws -> [Conversation] {
-        try dbWriter.read { db in
+        try await dbWriter.read { db in
             let sql = includingDeleted
                 ? "SELECT * FROM conversations ORDER BY updated_at DESC, id ASC"
                 : "SELECT * FROM conversations WHERE is_deleted = 0 ORDER BY updated_at DESC, id ASC"
@@ -236,7 +236,7 @@ public actor ChatRepository {
         id: UUID,
         includingDeleted: Bool
     ) async throws -> Conversation? {
-        try dbWriter.read { db in
+        try await dbWriter.read { db in
             let sql = includingDeleted
                 ? "SELECT * FROM conversations WHERE id = :id"
                 : "SELECT * FROM conversations WHERE id = :id AND is_deleted = 0"
@@ -252,7 +252,7 @@ public actor ChatRepository {
     }
 
     public func saveConversation(_ conversation: Conversation) async throws {
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             try writeConversation(db, conversation, enqueue: true)
         }
     }
@@ -260,7 +260,7 @@ public actor ChatRepository {
     /// Soft deletion retains an offline tombstone while removing the row from
     /// normal sidebar queries. The delete operation is queued once.
     public func deleteConversation(id: UUID) async throws {
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             guard let row = try Row.fetchOne(
                 db,
                 sql: "SELECT is_private FROM conversations WHERE id = :id",
@@ -294,13 +294,13 @@ public actor ChatRepository {
     }
 
     public func applyRemoteConversation(_ conversation: Conversation) async throws {
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             try writeConversation(db, conversation, enqueue: false)
         }
     }
 
     public func applyRemoteConversationDeletion(id: UUID) async throws {
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             try db.execute(
                 sql: """
                 UPDATE conversations
@@ -318,7 +318,7 @@ public actor ChatRepository {
     // MARK: - Messages and streaming recovery
 
     public func loadMessages(conversationID: UUID) async throws -> [ChatMessage] {
-        try dbWriter.read { db in
+        try await dbWriter.read { db in
             let rows = try Row.fetchAll(
                 db,
                 sql: """
@@ -333,7 +333,7 @@ public actor ChatRepository {
     }
 
     public func loadMessage(id: UUID) async throws -> ChatMessage? {
-        try dbWriter.read { db in
+        try await dbWriter.read { db in
             guard let row = try Row.fetchOne(
                 db,
                 sql: "SELECT * FROM messages WHERE id = :id",
@@ -355,7 +355,7 @@ public actor ChatRepository {
         _ message: ChatMessage,
         isPrivateConversation: Bool?
     ) async throws {
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             let scope = try requiredMessageScope(
                 db,
                 conversationID: message.conversationID,
@@ -378,7 +378,7 @@ public actor ChatRepository {
         _ messages: [ChatMessage],
         isPrivateConversation: Bool?
     ) async throws {
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             for message in messages {
                 let scope = try requiredMessageScope(
                     db,
@@ -401,7 +401,7 @@ public actor ChatRepository {
         _ message: ChatMessage,
         isPrivateConversation: Bool
     ) async throws {
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             try writeMessage(
                 db,
                 message,
@@ -422,7 +422,7 @@ public actor ChatRepository {
     /// rows remain.
     @discardableResult
     public func finalizeInterruptedStreamingMessages() async throws -> Int {
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             let rows = try Row.fetchAll(
                 db,
                 sql: """
@@ -450,7 +450,7 @@ public actor ChatRepository {
     }
 
     public func deleteMessage(id: UUID) async throws {
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             guard let row = try Row.fetchOne(
                 db,
                 sql: """
@@ -493,7 +493,7 @@ public actor ChatRepository {
     /// are never persisted as though they were cloud records.
     public func applyRemoteMessage(_ message: ChatMessage) async throws {
         guard message.status != .streaming else { return }
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             if let row = try Row.fetchOne(
                 db,
                 sql: "SELECT status FROM messages WHERE id = :id",
@@ -515,7 +515,7 @@ public actor ChatRepository {
     }
 
     public func applyRemoteMessageDeletion(id: UUID) async throws {
-        try dbWriter.write { db in
+        try await dbWriter.write { db in
             if let row = try Row.fetchOne(
                 db,
                 sql: "SELECT status FROM messages WHERE id = :id",
@@ -541,8 +541,8 @@ public actor ChatRepository {
         query: String = "",
         participantID: String? = nil
     ) async throws -> [Conversation] {
-        try dbWriter.read { db in
-            try sidebarConversations(
+        try await dbWriter.read { db in
+            try LAPersistence.sidebarConversations(
                 db,
                 filter: filter,
                 query: query,

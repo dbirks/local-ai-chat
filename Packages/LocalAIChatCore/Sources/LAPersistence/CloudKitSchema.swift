@@ -1,4 +1,5 @@
 import Foundation
+import LACModels
 
 /// Errors produced while enforcing the CloudKit schema's privacy and identity rules.
 public enum CloudKitSchemaError: Error, Equatable, Sendable {

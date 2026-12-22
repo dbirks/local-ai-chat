@@ -1,6 +1,7 @@
 #if canImport(CloudKit)
 import CloudKit
 import Foundation
+import LACModels
 
 public enum ShareManagerError: Error, Equatable, Sendable {
     case wrongContainer
@@ -112,7 +113,7 @@ public actor ShareManager {
             guard let share = record as? CKShare else { throw ShareManagerError.invalidShare }
             return share
         } catch let error as CKError {
-            if error.code == .itemNotFound || error.code == .unknownItem {
+            if error.code == .unknownItem {
                 return nil
             }
             throw error
@@ -139,7 +140,7 @@ public actor ShareManager {
         let box = CloudKitShareAcceptanceBox()
         let fallbackShare = metadata.share
         return try await withCheckedThrowingContinuation { continuation in
-            operation.perShareResultBlock = { _, _, result in
+            operation.perShareResultBlock = { _, result in
                 switch result {
                 case .success(let share):
                     box.succeed(share)

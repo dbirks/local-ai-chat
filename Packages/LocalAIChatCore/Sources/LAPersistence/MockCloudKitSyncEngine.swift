@@ -1,4 +1,5 @@
 import Foundation
+import LACModels
 
 /// A platform-neutral record change crossing a CloudKit-like transport boundary.
 public struct SyncRecordEnvelope: Codable, Equatable, Hashable, Sendable {
@@ -204,7 +205,7 @@ public actor CloudSyncMockStore {
 
     public func inviteParticipant(
         _ deviceID: String,
-        accountID: String = Self.participantAccountID,
+        accountID: String = InMemoryCloudSyncTransport.participantAccountID,
         permission: FamilyPermission = .chat
     ) {
         var device = ensureDevice(id: deviceID, accountID: accountID, role: .participant)
