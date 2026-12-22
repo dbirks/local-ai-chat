@@ -190,7 +190,6 @@ jobs:
             -parallel-testing-enabled NO \
             -resultBundlePath test-results/ui.xcresult
       - name: Run iPad home screenshot UI test
-        if: always()
         run: |
           xcodebuild test \
             -project LocalAIChat.xcodeproj \

@@ -85,30 +85,30 @@ public struct CloudSharingSheet: UIViewControllerRepresentable {
             self.onError = onError
         }
 
-        func cloudSharingControllerDidSaveShare(_ controller: UICloudSharingController) {
+        public func cloudSharingControllerDidSaveShare(_ controller: UICloudSharingController) {
             onShareChanged()
         }
 
-        func cloudSharingControllerDidStopSharing(_ controller: UICloudSharingController) {
+        public func cloudSharingControllerDidStopSharing(_ controller: UICloudSharingController) {
             onShareStopped()
         }
 
-        func cloudSharingController(
+        public func cloudSharingController(
             _ controller: UICloudSharingController,
             failedToSaveShareWithError error: Error
         ) {
             onError(error)
         }
 
-        func itemTitle(for controller: UICloudSharingController) -> String? {
+        public func itemTitle(for controller: UICloudSharingController) -> String? {
             "Family Library"
         }
 
-        func itemType(for controller: UICloudSharingController) -> String? {
+        public func itemType(for controller: UICloudSharingController) -> String? {
             "public.item"
         }
 
-        func itemThumbnailData(for controller: UICloudSharingController) -> Data? {
+        public func itemThumbnailData(for controller: UICloudSharingController) -> Data? {
             UIImage(named: "AppIcon")?.pngData()
         }
     }

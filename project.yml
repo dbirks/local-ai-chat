@@ -58,6 +58,12 @@ targets:
       - target: LocalAIChat
       - package: LocalAIChatCore
         product: LACModels
+      - package: LocalAIChatCore
+        product: LANetworking
+      - package: LocalAIChatCore
+        product: LAPersistence
+      - package: LocalAIChatCore
+        product: LAFeatureState
       - package: swift-snapshot-testing
         product: SnapshotTesting
     settings:
