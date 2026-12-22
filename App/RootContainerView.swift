@@ -2,6 +2,11 @@ import Foundation
 import SwiftUI
 import LACModels
 import LAFeatureState
+import LAPersistence
+
+#if canImport(CloudKit)
+import CloudKit
+#endif
 
 /// Adaptive application shell. Onboarding is deliberately outside the chat
 /// navigation so a first launch never exposes an empty conversation canvas.
@@ -18,13 +23,22 @@ public struct RootContainerView: View {
     @State private var isForcedOffline = LaunchConfiguration.parse().startOffline
     @State private var dismissedModalityNotices: [FeatureModality: Date] = [:]
 
-    // Wave 4 inserts its dictation bar, read-aloud player, image lightbox, and
-    // live-voice cover here. Keeping the identifiers in one state value gives
-    // those features a stable place to attach without changing this shell.
-    @State private var wave4Overlay = Wave4OverlayState()
+    @State private var dictation: DictationCoordinator
+    @State private var readAloud: ReadAloudCoordinator
+    @State private var liveVoice: LiveVoiceCoordinator
+    @State private var selectedLightboxImage: (data: Data, prompt: String?)?
+    @State private var showsLiveVoice = false
+    @State private var showsFamilyJoin = false
+
+    #if canImport(CloudKit)
+    @ObservedObject private var shareRouter = CloudKitShareRouter.shared
+    #endif
 
     public init(coordinator: AppCoordinator) {
         self.coordinator = coordinator
+        _dictation = State(initialValue: DictationCoordinator(coordinator: coordinator))
+        _readAloud = State(initialValue: ReadAloudCoordinator(coordinator: coordinator))
+        _liveVoice = State(initialValue: LiveVoiceCoordinator(coordinator: coordinator))
     }
 
     public var body: some View {
@@ -54,6 +68,60 @@ public struct RootContainerView: View {
         }
         .sheet(isPresented: $isModalityModelsPresented) {
             ModalityModelsSheet(coordinator: coordinator)
+        }
+        .sheet(isPresented: $showsFamilyJoin) {
+            FamilyJoinView(
+                coordinator: coordinator,
+                onFinished: { showsFamilyJoin = false }
+            )
+        }
+        .fullScreenCover(isPresented: $showsLiveVoice) {
+            LiveVoiceView(
+                voice: liveVoice,
+                onDismissToTranscript: { showsLiveVoice = false }
+            )
+        }
+        .fullScreenCover(
+            isPresented: Binding(
+                get: { selectedLightboxImage != nil },
+                set: { isPresented in
+                    if !isPresented { selectedLightboxImage = nil }
+                }
+            )
+        ) {
+            if let selectedLightboxImage {
+                ImageLightboxView(
+                    imageData: selectedLightboxImage.data,
+                    revisedPrompt: selectedLightboxImage.prompt,
+                    onDismiss: { selectedLightboxImage = nil }
+                )
+            } else {
+                EmptyView()
+            }
+        }
+        #if canImport(CloudKit)
+        .onReceive(shareRouter.$pendingShareMetadata) { metadata in
+            if metadata != nil {
+                showsFamilyJoin = true
+            }
+        }
+        #endif
+        .onReceive(NotificationCenter.default.publisher(for: .localAIChatDeepLink)) { notification in
+            guard let action = notification.object as? AppDeepLinkAction else { return }
+            if AppDeepLinkRouter.pendingAction == action {
+                AppDeepLinkRouter.pendingAction = nil
+            }
+            handleDeepLink(action)
+        }
+        .onAppear {
+            if let action = AppDeepLinkRouter.consumePendingAction() {
+                handleDeepLink(action)
+            }
+            #if canImport(CloudKit)
+            if shareRouter.pendingShareMetadata != nil {
+                showsFamilyJoin = true
+            }
+            #endif
         }
         .task(id: coordinator.isOnboardingRequired) {
             guard !coordinator.isOnboardingRequired else { return }
@@ -139,15 +207,7 @@ public struct RootContainerView: View {
             } else {
                 phoneChrome
             }
-
-            wave4OverlayHost
         }
-    }
-
-    @ViewBuilder
-    private var wave4OverlayHost: some View {
-        // Wave 4 replaces this empty host with its multimodal overlays.
-        EmptyView()
     }
 
     @ViewBuilder
@@ -155,34 +215,58 @@ public struct RootContainerView: View {
         ChatTimelineView(
             coordinator: coordinator,
             onReadAloud: { message in
-                wave4Overlay.readAloudMessageID = message.id
+                Task { @MainActor in
+                    await readAloud.readAloud(message: message)
+                }
             },
             onOpenImage: { message in
-                wave4Overlay.imageLightboxMessageID = message.id
+                Task { @MainActor in
+                    await openImage(for: message)
+                }
             }
         )
     }
 
     @ViewBuilder
     private func composerHost(isRegularWidth: Bool) -> some View {
-        AdaptiveComposerView(
-            coordinator: coordinator,
-            isAlwaysExpanded: isRegularWidth,
-            onStartDictation: {
-                wave4Overlay.isDictationActive = true
-            },
-            onStartLiveVoice: {
-                wave4Overlay.isLiveVoicePresented = true
-            },
-            onOpenModelEditor: {
-                openSettings(.models)
-            },
-            onOpenModalityModels: {
-                isModalityModelsPresented = true
+        VStack(spacing: 8) {
+            if readAloud.isVisible {
+                ReadAloudMiniPlayerView(readAloud: readAloud)
             }
-        )
+
+            if dictation.isPresented {
+                DictationBarView(
+                    dictation: dictation,
+                    onInsert: { text in insertDictatedText(text) },
+                    onSendNow: { text in sendDictatedText(text) }
+                )
+            } else {
+                AdaptiveComposerView(
+                    coordinator: coordinator,
+                    isAlwaysExpanded: isRegularWidth,
+                    onStartDictation: {
+                        Task { @MainActor in
+                            await dictation.start()
+                        }
+                    },
+                    onStartLiveVoice: {
+                        showsLiveVoice = true
+                        Task { @MainActor in
+                            await liveVoice.startSession()
+                        }
+                    },
+                    onOpenModelEditor: {
+                        openSettings(.models)
+                    },
+                    onOpenModalityModels: {
+                        isModalityModelsPresented = true
+                    }
+                )
+            }
+        }
         .padding(.horizontal, 12)
         .frame(maxWidth: isRegularWidth ? 680 : .infinity)
+        .animation(.spring(response: 0.3, dampingFraction: 0.85), value: dictation.isPresented)
     }
 
     private var phoneChrome: some View {
@@ -350,6 +434,74 @@ public struct RootContainerView: View {
         }
     }
 
+    private func handleDeepLink(_ action: AppDeepLinkAction) {
+        switch action {
+        case .newChat:
+            startNewChat()
+        case .startDictation:
+            Task { @MainActor in
+                await dictation.start()
+            }
+        case .startLiveVoice:
+            showsLiveVoice = true
+            Task { @MainActor in
+                await liveVoice.startSession()
+            }
+        }
+    }
+
+    private func insertDictatedText(_ text: String) {
+        let trimmed = text.trimmingCharacters(in: .whitespacesAndNewlines)
+        guard !trimmed.isEmpty else { return }
+        let chat = coordinator.chatSessionStore
+        let existing = chat.composerText
+        chat.composerText = existing.isEmpty ? trimmed : existing + " " + trimmed
+        chat.isComposerFocused = true
+    }
+
+    private func sendDictatedText(_ text: String) {
+        insertDictatedText(text)
+        Task { @MainActor in
+            await coordinator.chatSessionStore.sendMessage()
+        }
+    }
+
+    private func openImage(for message: ChatMessage) async {
+        let store: AssetStore
+        do {
+            store = try AssetStore()
+        } catch {
+            return
+        }
+
+        for assetID in imageAssetIDs(for: message) {
+            do {
+                let data = try await store.loadAsset(assetID: assetID)
+                guard !Task.isCancelled else { return }
+                selectedLightboxImage = (
+                    data: data,
+                    prompt: message.revisedImagePrompt ?? message.content
+                )
+                return
+            } catch {
+                continue
+            }
+        }
+    }
+
+    private func imageAssetIDs(for message: ChatMessage) -> [String] {
+        var identifiers: [String] = []
+        if let generatedID = message.generatedImageAssetID {
+            identifiers.append(generatedID)
+        }
+        for attachment in message.attachments where attachment.kind == .image {
+            if !identifiers.contains(attachment.localAssetID) {
+                identifiers.append(attachment.localAssetID)
+            }
+        }
+        return identifiers
+    }
+
     private func openSettings(_ destination: SettingsDestination? = nil) {
         coordinator.sidebarStore.isDrawerOpen = false
         settingsDestination = destination
@@ -401,11 +553,4 @@ public struct RootContainerView: View {
             }
         }
     }
-}
-
-private struct Wave4OverlayState {
-    var isDictationActive = false
-    var readAloudMessageID: UUID?
-    var imageLightboxMessageID: UUID?
-    var isLiveVoicePresented = false
 }

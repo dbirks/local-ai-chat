@@ -15,6 +15,8 @@ public struct MessageRowView: View {
 
     @State private var showsSelectableText = false
     @State private var showsDeleteConfirmation = false
+    @State private var generatedImageData: Data?
+    @State private var isGeneratedImageLoading = true
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
 
@@ -69,6 +71,9 @@ public struct MessageRowView: View {
             Text("This message will be removed from the conversation.")
         }
         .accessibilityIdentifier("message-row")
+        .task(id: message.generatedImageAssetID) {
+            await loadGeneratedImageData()
+        }
     }
 
     // MARK: - User
@@ -80,7 +85,10 @@ public struct MessageRowView: View {
                 if !message.attachments.isEmpty {
                     HStack(spacing: 8) {
                         ForEach(message.attachments) { attachment in
-                            MessageAttachmentView(attachment: attachment)
+                            MessageAttachmentView(
+                                attachment: attachment,
+                                onTap: { onOpenImage?(message) }
+                            )
                         }
                     }
                 }
@@ -166,31 +174,45 @@ public struct MessageRowView: View {
 
     @ViewBuilder
     private var generatedImage: some View {
-        if let assetID = message.generatedImageAssetID {
-            let image = LocalAssetImage(assetID: assetID)
-                .frame(maxWidth: .infinity)
-                .frame(height: 220)
-                .clipShape(RoundedRectangle(cornerRadius: 18, style: .continuous))
-                .overlay {
-                    RoundedRectangle(cornerRadius: 18, style: .continuous)
-                        .stroke(theme.separator, lineWidth: 1)
-                }
-            if let onOpenImage {
-                Button { onOpenImage(message) } label: {
-                    image
-                        .overlay(alignment: .bottomTrailing) {
-                            Image(systemName: "arrow.up.left.and.arrow.down.right")
-                                .font(.caption)
-                                .foregroundStyle(theme.textPrimary)
-                                .padding(10)
-                        }
-                }
-                .buttonStyle(.plain)
-                .accessibilityLabel("Open generated image")
-            } else {
-                image
-            }
+        if message.generatedImageAssetID != nil || isStreamingImageMessage {
+            GeneratedImageBubbleView(
+                imageData: generatedImageData,
+                isLoading: message.status == .streaming || isGeneratedImageLoading,
+                revisedPrompt: message.revisedImagePrompt ?? message.content,
+                onTapPreview: { onOpenImage?(message) }
+            )
         }
+    }
+
+    private var isStreamingImageMessage: Bool {
+        guard message.status == .streaming,
+              message.generatedImageAssetID == nil else {
+            return false
+        }
+        if coordinator.chatSessionStore.isImageMode { return true }
+        guard let modelID = message.modelID else { return false }
+        let snapshot = coordinator.capabilitiesSnapshot
+        if snapshot.effectiveModelID(for: .imageGeneration) == modelID { return true }
+        return snapshot.models.contains {
+            $0.id == modelID && $0.effectiveCapabilities.contains(.imageGeneration)
+        }
+    }
+
+    private func loadGeneratedImageData() async {
+        generatedImageData = nil
+        isGeneratedImageLoading = message.generatedImageAssetID != nil
+        guard let assetID = message.generatedImageAssetID else { return }
+
+        do {
+            let store = try AssetStore()
+            let data = try await store.loadAsset(assetID: assetID)
+            guard !Task.isCancelled else { return }
+            generatedImageData = data
+        } catch {
+            guard !Task.isCancelled else { return }
+            generatedImageData = nil
+        }
+        isGeneratedImageLoading = false
     }
 
     // MARK: - System and sheets
@@ -242,20 +264,34 @@ public struct MessageRowView: View {
 @MainActor
 private struct MessageAttachmentView: View {
     let attachment: MessageAttachment
+    let onTap: (() -> Void)?
+
     @Environment(\.colorScheme) private var colorScheme
+
+    init(attachment: MessageAttachment, onTap: (() -> Void)? = nil) {
+        self.attachment = attachment
+        self.onTap = onTap
+    }
 
     private var theme: ThemeColors { ThemeColors.resolved(for: colorScheme) }
 
     var body: some View {
         if attachment.kind == .image {
-            LocalAssetImage(assetID: attachment.localAssetID)
+            let image = LocalAssetImage(assetID: attachment.localAssetID)
                 .frame(width: 72, height: 72)
                 .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .overlay {
                     RoundedRectangle(cornerRadius: 12, style: .continuous)
                         .stroke(theme.separator, lineWidth: 1)
                 }
-                .accessibilityLabel("Attachment: \(attachment.filename)")
+            if let onTap {
+                Button(action: onTap) { image }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel("Attachment: \(attachment.filename)")
+                    .accessibilityHint("Open full-screen image viewer")
+            } else {
+                image.accessibilityLabel("Attachment: \(attachment.filename)")
+            }
         } else {
             HStack(spacing: 6) {
                 Image(systemName: attachment.kind == .pdf ? "doc.fill" : "doc")

@@ -131,7 +131,7 @@ public final class DictationRecorderService: DictationRecordingService, @uncheck
     private func startMeterTimer() {
         stopMeterTimer()
         let timer = DispatchSource.makeTimerSource(queue: stateQueue)
-        timer.schedule(deadline: .now() + 1.0 / 30.0, repeating: 1.0 / 30.0, leeway: 0.005)
+        timer.schedule(deadline: .now() + 1.0 / 30.0, repeating: 1.0 / 30.0, leeway: .milliseconds(5))
         timer.setEventHandler { [weak self] in
             self?.pollMeters()
         }

@@ -43,11 +43,9 @@ public struct QuietGlassSurfaceModifier<Shape: SwiftUI.Shape>: ViewModifier {
                     )
                 }
         } else {
-            var glass: Glass = interactive ? .regular.interactive() : .regular
-            if let tint {
-                glass = glass.tint(tint)
-            }
-            content.glassEffect(glass, in: shape)
+            let baseGlass: Glass = interactive ? .regular.interactive() : .regular
+            let resolvedGlass: Glass = tint.map { baseGlass.tint($0) } ?? baseGlass
+            content.glassEffect(resolvedGlass, in: shape)
         }
     }
 }

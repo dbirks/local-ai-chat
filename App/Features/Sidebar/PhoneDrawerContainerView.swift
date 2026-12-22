@@ -30,12 +30,9 @@ public struct PhoneDrawerContainerView<Sidebar: View, MainContent: View>: View {
             let drawerWidth = min(proxy.size.width * 0.82, 320)
             let restingOffset = isOpen ? 0 : -drawerWidth
             let offset = restingOffset + dragOffset
-            let progress: CGFloat
-            if drawerWidth == 0 {
-                progress = 0
-            } else {
-                progress = max(0, min(1, 1 + offset / drawerWidth))
-            }
+            let progress: CGFloat = drawerWidth == 0
+                ? 0
+                : max(0, min(1, 1 + offset / drawerWidth))
 
             ZStack(alignment: .leading) {
                 content

@@ -1,18 +1,20 @@
 import SwiftUI
+import UIKit
 import LACModels
 import LAFeatureState
 
 @main
 struct LocalAIChatApp: App {
+    @UIApplicationDelegateAdaptor(LocalAIChatAppDelegate.self) private var appDelegate
     @State private var coordinator = LiveAppFactory.makeCoordinator()
 
     var body: some Scene {
         WindowGroup {
             ThemedAppRoot(coordinator: coordinator)
                 .preferredColorScheme(coordinator.preferences.appearance.colorScheme)
-        }
-        .task {
-            await coordinator.bootstrap()
+                .task {
+                    await coordinator.bootstrap()
+                }
         }
     }
 }

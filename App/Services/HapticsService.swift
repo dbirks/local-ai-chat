@@ -74,11 +74,11 @@ public enum HapticsService {
     /// the action that will fire it, not inside the tap handler).
     public static func prepare() {
         #if canImport(UIKit)
-        UIImpactFeedbackGenerator(style: .light).prepared()
-        UIImpactFeedbackGenerator(style: .medium).prepared()
-        UIImpactFeedbackGenerator(style: .soft).prepared()
-        UINotificationFeedbackGenerator().prepared()
-        UISelectionFeedbackGenerator().prepared()
+        UIImpactFeedbackGenerator(style: .light).prepare()
+        UIImpactFeedbackGenerator(style: .medium).prepare()
+        UIImpactFeedbackGenerator(style: .soft).prepare()
+        UINotificationFeedbackGenerator().prepare()
+        UISelectionFeedbackGenerator().prepare()
         #endif
     }
 
@@ -86,7 +86,7 @@ public enum HapticsService {
 
     #if canImport(UIKit)
     private static func impact(_ style: UIImpactFeedbackGenerator.FeedbackStyle) {
-        UIImpactFeedbackGenerator(style: style).generate()
+        UIImpactFeedbackGenerator(style: style).impactOccurred()
     }
 
     private static func notification(_ type: UINotificationFeedbackGenerator.FeedbackType) {

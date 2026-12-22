@@ -132,7 +132,7 @@ public struct SettingsHomeView: View {
                 case .modalities:
                     ModalityModelsSheet(coordinator: coordinator)
                 case .family:
-                    FamilySettingsPlaceholderView(coordinator: coordinator)
+                    FamilyLibraryView(coordinator: coordinator)
                 case .appearance:
                     AppearanceSettingsView(coordinator: coordinator)
                 case .privacy:
@@ -273,63 +273,6 @@ func familyLibraryStatus(_ state: FamilyLibraryState) -> String {
         return "\(members.count) members"
     case .participant(let ownerName, _, _, _):
         return "Joined \(ownerName)"
-    }
-}
-
-func familyLibraryDetail(_ state: FamilyLibraryState) -> String {
-    switch state {
-    case .notShared:
-        return "Your chats and model customizations stay private until you choose to share them."
-    case .owner(_, let members, _, _):
-        let otherMembers = members.filter { !$0.isOwner }.map(\.displayName)
-        if otherMembers.isEmpty {
-            return "You own this library. Add people when you are ready to share."
-        }
-        return "Shared with \(otherMembers.joined(separator: ", "))"
-    case .participant(let ownerName, let permission, _, _):
-        return "You joined \(ownerName)’s library with \(permission.displayName.lowercased()) access."
-    }
-}
-
-@MainActor
-struct FamilySettingsPlaceholderView: View {
-    let coordinator: AppCoordinator
-
-    @Environment(\.colorScheme) private var colorScheme
-
-    private var theme: ThemeColors {
-        ThemeColors.resolved(for: colorScheme)
-    }
-
-    public var body: some View {
-        List {
-            Section(header: Text("Status")) {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(familyLibraryStatus(coordinator.familyStore.state))
-                        .font(Typography.title2)
-                        .foregroundStyle(theme.textPrimary)
-                    Text(familyLibraryDetail(coordinator.familyStore.state))
-                        .font(Typography.secondary)
-                        .foregroundStyle(theme.textSecondary)
-                }
-                .frame(minHeight: 64, alignment: .leading)
-                .listRowBackground(theme.groupedCard)
-            }
-
-            Section(
-                footer: Text("Full family management will appear here in a future update.")
-                    .font(Typography.caption)
-                    .foregroundStyle(theme.textSecondary)
-            ) {
-                Text("Family sharing uses iCloud and never includes API keys or custom header values.")
-                    .font(Typography.secondary)
-                    .foregroundStyle(theme.textSecondary)
-                    .listRowBackground(theme.groupedCard)
-            }
-        }
-        .listStyle(.insetGrouped)
-        .quietSettingsListBackground()
-        .navigationTitle("Family library")
     }
 }
 

@@ -498,6 +498,7 @@ public actor LiveFamilySyncService: FamilySyncServicing {
     }
 
     private func saveShare(_ share: CKShare) async throws {
+        let database = await shareManager.container.privateCloudDatabase
         try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in
             let operation = CKModifyRecordsOperation(recordsToSave: [share])
             operation.savePolicy = .changedKeys
@@ -509,7 +510,7 @@ public actor LiveFamilySyncService: FamilySyncServicing {
                     continuation.resume(throwing: error)
                 }
             }
-            shareManager.container.add(operation)
+            database.add(operation)
         }
     }
 }

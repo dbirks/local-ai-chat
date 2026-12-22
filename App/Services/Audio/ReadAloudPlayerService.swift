@@ -161,7 +161,7 @@ public final class ReadAloudPlayerService: ReadAloudPlayingService, @unchecked S
     private func startProgressTimer() {
         progressTimer?.cancel()
         let timer = DispatchSource.makeTimerSource(queue: stateQueue)
-        timer.schedule(deadline: .now() + 1.0 / 30.0, repeating: 1.0 / 30.0, leeway: 0.005)
+        timer.schedule(deadline: .now() + 1.0 / 30.0, repeating: 1.0 / 30.0, leeway: .milliseconds(5))
         timer.setEventHandler { [weak self] in
             self?.pollPlayback()
         }
@@ -192,30 +192,37 @@ public final class ReadAloudPlayerService: ReadAloudPlayingService, @unchecked S
         let interruption = NotificationCenter.default.addObserver(
             forName: AVAudioSession.interruptionNotification,
             object: nil,
-            queue: stateQueue
+            queue: nil
         ) { [weak self] notification in
-            self?.handleInterruption(notification)
+            guard let self else { return }
+            let type = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt
+            let options = notification.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0
+            self.stateQueue.async {
+                self.handleInterruption(typeRawValue: type, optionsRawValue: options)
+            }
         }
         observers.append(interruption)
         let routeChange = NotificationCenter.default.addObserver(
             forName: AVAudioSession.routeChangeNotification,
             object: nil,
-            queue: stateQueue
+            queue: nil
         ) { [weak self] _ in
-            self?.handleRouteChange()
+            guard let self else { return }
+            self.stateQueue.async {
+                self.handleRouteChange()
+            }
         }
         observers.append(routeChange)
     }
 
-    private func handleInterruption(_ notification: Notification) {
-        guard let type = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt else { return }
-        if type == AVAudioSessionInterruptionType.began.rawValue {
+    private func handleInterruption(typeRawValue: UInt?, optionsRawValue: UInt) {
+        guard let type = typeRawValue else { return }
+        if type == AVAudioSession.InterruptionType.began.rawValue {
             let shouldResume = player?.isPlaying == true
             pauseLocked()
             resumeAfterInterruption = shouldResume
-        } else if type == AVAudioSessionInterruptionType.ended.rawValue {
-            let options = notification.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0
-            let shouldResume = options & AVAudioSession.InterruptionOptions.shouldResume.rawValue != 0
+        } else if type == AVAudioSession.InterruptionType.ended.rawValue {
+            let shouldResume = optionsRawValue & AVAudioSession.InterruptionOptions.shouldResume.rawValue != 0
             if shouldResume, resumeAfterInterruption {
                 resumeAfterInterruption = false
                 resumeLocked()

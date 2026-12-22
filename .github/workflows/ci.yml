@@ -112,10 +112,49 @@ jobs:
           print(f"SIMULATOR_DESTINATION=platform=iOS Simulator,id={device['udid']}")
           PY
           echo "Using $SIMULATOR_NAME ($SIMULATOR_OS), UDID $SIMULATOR_UDID"
+      - name: Select an available iOS 26 iPad Simulator
+        run: |
+          python3 - <<'PY' >> "$GITHUB_ENV"
+          import json
+          import re
+          import subprocess
+
+          listing = json.loads(subprocess.check_output(
+              ["xcrun", "simctl", "list", "devices", "available", "-j"],
+              text=True
+          ))
+          candidates = []
+          for runtime, devices in listing.get("devices", {}).items():
+              match = re.search(r"iOS[- ](\d+)[.-](\d+)(?:[.-](\d+))?", runtime)
+              if match is None or match.group(1) != "26":
+                  continue
+              version = tuple(int(part or 0) for part in match.groups())
+              for device in devices:
+                  if not device.get("name", "").startswith("iPad"):
+                      continue
+                  if device.get("isAvailable", True) is False:
+                      continue
+                  candidates.append((version, runtime, device))
+
+          if not candidates:
+              raise SystemExit(f"No available iPad simulator with an iOS 26 runtime. Runtimes: {list(listing.get('devices', {}).keys())}")
+          _, runtime, device = max(
+              candidates,
+              key=lambda item: (item[0], item[1], item[2]["name"])
+          )
+          print(f"IPAD_SIMULATOR_UDID={device['udid']}")
+          print(f"IPAD_SIMULATOR_NAME={device['name']}")
+          print(f"IPAD_SIMULATOR_DESTINATION=platform=iOS Simulator,id={device['udid']}")
+          PY
+          echo "Using $IPAD_SIMULATOR_NAME, UDID $IPAD_SIMULATOR_UDID"
       - name: Boot simulator
         run: |
           xcrun simctl boot "$SIMULATOR_UDID" 2>/dev/null || true
           xcrun simctl bootstatus "$SIMULATOR_UDID" -b
+      - name: Boot iPad simulator
+        run: |
+          xcrun simctl boot "$IPAD_SIMULATOR_UDID" 2>/dev/null || true
+          xcrun simctl bootstatus "$IPAD_SIMULATOR_UDID" -b
       - name: Start mock server
         run: |
           set -euo pipefail
@@ -150,6 +189,16 @@ jobs:
             -only-testing:LocalAIChatUITests \
             -parallel-testing-enabled NO \
             -resultBundlePath test-results/ui.xcresult
+      - name: Run iPad home screenshot UI test
+        if: always()
+        run: |
+          xcodebuild test \
+            -project LocalAIChat.xcodeproj \
+            -scheme LocalAIChat \
+            -destination "$IPAD_SIMULATOR_DESTINATION" \
+            -only-testing:LocalAIChatUITests/AppFlowScreenshotUITests/test02_PreconfiguredHomeAndComposer \
+            -parallel-testing-enabled NO \
+            -resultBundlePath test-results/ipad-ui.xcresult
       - name: Recover simulator screenshots
         if: always()
         run: |
@@ -158,6 +207,17 @@ jobs:
           if [[ -n "${SIMULATOR_UDID:-}" && -d "$device_data" ]]; then
             find "$device_data" -type f -path '*/CI-Screenshots/*.png' \
               -exec cp -n {} screenshots/ \;
+          fi
+      - name: Recover iPad home screenshot
+        if: always()
+        run: |
+          mkdir -p screenshots
+          device_data="$HOME/Library/Developer/CoreSimulator/Devices/${IPAD_SIMULATOR_UDID:-}/data"
+          if [[ -n "${IPAD_SIMULATOR_UDID:-}" && -d "$device_data" ]]; then
+            screenshot=$(find "$device_data" -type f -path '*/CI-Screenshots/02-home-idle.png' -print -quit)
+            if [[ -n "$screenshot" ]]; then
+              cp "$screenshot" screenshots/ipad-home.png
+            fi
           fi
       - name: Stop mock server
         if: always()
