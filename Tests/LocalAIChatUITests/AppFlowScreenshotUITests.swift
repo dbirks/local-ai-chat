@@ -40,17 +40,24 @@ final class AppFlowScreenshotUITests: XCTestCase {
         _ = app.buttons["Start live voice"].waitForExistence(timeout: 5)
         try saveScreenshot(named: "02-home-idle.png")
 
-        let field = app.textFields.firstMatch
+        let field = app.textFields["composer-input"]
+        let fallbackField = app.textFields.firstMatch
         let textView = app.textViews.firstMatch
         if field.waitForExistence(timeout: 5) {
             field.tap()
+        } else if fallbackField.waitForExistence(timeout: 3) {
+            fallbackField.tap()
         } else if textView.waitForExistence(timeout: 3) {
             textView.tap()
         } else if composer.exists {
             composer.tap()
         }
-        // Let the composer card morph animation settle before capturing.
-        _ = app.buttons["Choose model"].waitForExistence(timeout: 3)
+        // Verify the expanded composer card and model chip appear cleanly.
+        let modelChip = app.descendants(matching: .any)["composer-model-chip"]
+        XCTAssertTrue(
+            modelChip.waitForExistence(timeout: 5),
+            "Focused composer card did not reveal composer-model-chip"
+        )
         try saveScreenshot(named: "03-composer-focused.png")
     }
 

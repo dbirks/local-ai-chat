@@ -29,10 +29,12 @@ public struct ModelChipView: View {
             .buttonStyle(.plain)
             .accessibilityLabel("Model: \(model.displayName). Change model")
             .accessibilityHint("Opens model menu")
+            .accessibilityIdentifier("composer-model-chip")
         } else {
             chipContent
                 .accessibilityElement(children: .combine)
                 .accessibilityLabel("Model: \(model.displayName)")
+                .accessibilityIdentifier("composer-model-chip")
         }
     }
 

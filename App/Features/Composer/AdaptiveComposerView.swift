@@ -139,11 +139,7 @@ public struct AdaptiveComposerView: View {
                         ImageModeChipView(onExit: leaveImageMode)
                     }
 
-                    if isCardOpen {
-                        composerSurface
-                    } else {
-                        idleComposer
-                    }
+                    composerRow
                 }
             }
         }
@@ -165,10 +161,14 @@ public struct AdaptiveComposerView: View {
             if chat.isImageMode && !isImageModeActive {
                 leaveImageMode()
             }
-            composerFocused = chat.isComposerFocused
+            if composerFocused != chat.isComposerFocused {
+                composerFocused = chat.isComposerFocused
+            }
         }
         .onChange(of: composerFocused) { _, focused in
-            chat.isComposerFocused = focused
+            if chat.isComposerFocused != focused {
+                chat.isComposerFocused = focused
+            }
         }
         .onChange(of: chat.isComposerFocused) { _, focused in
             if composerFocused != focused {
@@ -208,94 +208,75 @@ public struct AdaptiveComposerView: View {
             .glassEffectID("composer", in: glassNS)
     }
 
-    private var composerSurface: some View {
-        Group {
-            if isCardOpen {
-                focusedComposerContent
-            } else {
-                idleFieldContent
-            }
-        }
-        .frame(maxWidth: .infinity)
-        .glassEffect(
-            .regular.interactive(),
-            in: RoundedRectangle(
-                cornerRadius: GlassTokens.composerCornerRadius,
-                style: .continuous
-            )
-        )
-        .glassEffectID("composer", in: glassNS)
-    }
-
-    private var idleComposer: some View {
-        HStack(spacing: 8) {
-            if showPlusButton {
+    // Keep ONE persistent TextField and ONE persistent glass container across
+    // idle and focused states so SwiftUI never tears down the focused input
+    // while morphing between the idle pill and the expanded composer card.
+    private var composerRow: some View {
+        HStack(alignment: .bottom, spacing: 8) {
+            if !isCardOpen && showPlusButton {
                 plusButton(size: GlassTokens.idleComposerHeight)
             }
 
-            composerSurface
+            VStack(spacing: isCardOpen ? 10 : 0) {
+                if isCardOpen && !chat.attachments.isEmpty {
+                    AttachmentStripView(attachments: chat.attachments) { attachment in
+                        chat.attachments.removeAll { $0.id == attachment.id }
+                    }
+                }
 
-            if presentation.primaryAction != .none {
+                HStack(spacing: 4) {
+                    TextField(presentation.fieldPlaceholder, text: textBinding, axis: .vertical)
+                        .lineLimit(isCardOpen ? 1...5 : 1...1)
+                        .font(Typography.body)
+                        .foregroundStyle(theme.textPrimary)
+                        .padding(.horizontal, isCardOpen ? 8 : 0)
+                        .focused($composerFocused)
+                        .accessibilityIdentifier("composer-input")
+
+                    if !isCardOpen && presentation.showInlineMic {
+                        micButton(size: 40)
+                    }
+                }
+
+                if isCardOpen {
+                    HStack(spacing: 8) {
+                        if showPlusButton {
+                            plusButton(size: GlassTokens.chipHeight)
+                        }
+
+                        if presentation.showModelChip, let model = activeModel {
+                            modelChip(for: model)
+                        }
+
+                        Spacer(minLength: 0)
+
+                        if presentation.showMicButton {
+                            micButton(size: GlassTokens.chipHeight)
+                        }
+
+                        if presentation.primaryAction != .none {
+                            primaryButton(size: 40)
+                        }
+                    }
+                }
+            }
+            .padding(.leading, isCardOpen ? 10 : 18)
+            .padding(.trailing, isCardOpen ? 10 : 6)
+            .padding(.vertical, isCardOpen ? 12 : 0)
+            .frame(maxWidth: .infinity, minHeight: GlassTokens.idleComposerHeight)
+            .glassEffect(
+                .regular.interactive(),
+                in: RoundedRectangle(
+                    cornerRadius: GlassTokens.composerCornerRadius,
+                    style: .continuous
+                )
+            )
+            .glassEffectID("composer", in: glassNS)
+
+            if !isCardOpen && presentation.primaryAction != .none {
                 primaryButton(size: GlassTokens.idleComposerHeight)
             }
         }
-    }
-
-    private var idleFieldContent: some View {
-        HStack(spacing: 4) {
-            TextField(presentation.fieldPlaceholder, text: textBinding, axis: .vertical)
-                .lineLimit(1)
-                .font(Typography.body)
-                .foregroundStyle(theme.textPrimary)
-                .focused($composerFocused)
-
-            if presentation.showInlineMic {
-                micButton(size: 40)
-            }
-        }
-        .padding(.leading, 18)
-        .padding(.trailing, 6)
-        .frame(minHeight: GlassTokens.idleComposerHeight)
-    }
-
-    private var focusedComposerContent: some View {
-        VStack(spacing: 10) {
-            if !chat.attachments.isEmpty {
-                AttachmentStripView(attachments: chat.attachments) { attachment in
-                    chat.attachments.removeAll { $0.id == attachment.id }
-                }
-            }
-
-            TextField(presentation.fieldPlaceholder, text: textBinding, axis: .vertical)
-                .lineLimit(1...5)
-                .font(Typography.body)
-                .foregroundStyle(theme.textPrimary)
-                .padding(.horizontal, 8)
-                .focused($composerFocused)
-
-            HStack(spacing: 8) {
-                if showPlusButton {
-                    plusButton(size: GlassTokens.chipHeight)
-                }
-
-                if presentation.showModelChip, let model = activeModel {
-                    modelChip(for: model)
-                }
-
-                Spacer(minLength: 0)
-
-                if presentation.showMicButton {
-                    micButton(size: GlassTokens.chipHeight)
-                }
-
-                if presentation.primaryAction != .none {
-                    primaryButton(size: 40)
-                }
-            }
-        }
-        .padding(.horizontal, 10)
-        .padding(.vertical, 12)
-        .frame(minHeight: GlassTokens.idleComposerHeight)
     }
 
     @ViewBuilder
