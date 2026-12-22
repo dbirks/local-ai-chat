@@ -147,6 +147,7 @@ public struct AdaptiveComposerView: View {
                 }
             }
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("adaptive-composer")
         .animation(composerAnimation, value: isCardOpen)
         .fileImporter(

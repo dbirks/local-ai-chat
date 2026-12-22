@@ -128,6 +128,8 @@ public struct SetupConnectView: View {
                         Task { @MainActor in await connect() }
                     }
                 )
+                .listRowBackground(Color.clear)
+                .listRowInsets(EdgeInsets())
             }
         }
         .scrollContentBackground(.hidden)

@@ -28,8 +28,8 @@ final class AppFlowScreenshotUITests: XCTestCase {
         continueAfterFailure = false
         let app = launchPreconfigured()
 
-        let home = app.otherElements["chat-empty-home"]
-        let composer = app.otherElements["adaptive-composer"]
+        let home = app.descendants(matching: .any)["chat-empty-home"]
+        let composer = app.descendants(matching: .any)["adaptive-composer"]
         let homeAppeared = home.waitForExistence(timeout: 15)
         let composerAppeared = composer.waitForExistence(timeout: 5)
         XCTAssertTrue(
@@ -38,10 +38,12 @@ final class AppFlowScreenshotUITests: XCTestCase {
         )
         try saveScreenshot(named: "02-home-idle.png")
 
-        let field = composer.textFields.firstMatch
+        let field = app.textFields.firstMatch
+        let textView = app.textViews.firstMatch
         if field.waitForExistence(timeout: 5) {
             field.tap()
-            _ = field.waitForExistence(timeout: 5)
+        } else if textView.waitForExistence(timeout: 3) {
+            textView.tap()
         } else if composer.exists {
             composer.tap()
         }
@@ -101,7 +103,7 @@ final class AppFlowScreenshotUITests: XCTestCase {
         ]
         app.launch()
 
-        let banner = app.otherElements["offline-banner"]
+        let banner = app.descendants(matching: .any)["offline-banner"]
         XCTAssertTrue(
             banner.waitForExistence(timeout: 15),
             "The offline banner did not appear with -UITestOffline"

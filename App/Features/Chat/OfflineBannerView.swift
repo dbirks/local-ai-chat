@@ -88,8 +88,7 @@ public struct OfflineBannerView: View {
         .padding(.leading, 14)
         .padding(.trailing, 8)
         .quietGlassSurface(in: RoundedRectangle(cornerRadius: 18, style: .continuous))
-        .accessibilityElement(children: .combine)
-        .accessibilityAddTraits(.isStaticText)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("offline-banner")
     }
 }

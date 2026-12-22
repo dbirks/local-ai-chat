@@ -86,6 +86,7 @@ public struct EmptyHomeView: View {
         .padding(.vertical, 24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(theme.background)
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("chat-empty-home")
     }
 

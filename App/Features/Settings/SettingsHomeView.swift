@@ -174,7 +174,7 @@ public struct SettingsHomeView: View {
                 symbol: symbol,
                 color: color,
                 value: value,
-                showsDisclosure: true
+                showsDisclosure: false
             )
         }
         .listRowBackground(theme.groupedCard)

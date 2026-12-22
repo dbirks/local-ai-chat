@@ -151,10 +151,12 @@ jobs:
         run: |
           xcrun simctl boot "$SIMULATOR_UDID" 2>/dev/null || true
           xcrun simctl bootstatus "$SIMULATOR_UDID" -b
+          xcrun simctl ui "$SIMULATOR_UDID" appearance dark || true
       - name: Boot iPad simulator
         run: |
           xcrun simctl boot "$IPAD_SIMULATOR_UDID" 2>/dev/null || true
           xcrun simctl bootstatus "$IPAD_SIMULATOR_UDID" -b
+          xcrun simctl ui "$IPAD_SIMULATOR_UDID" appearance dark || true
       - name: Start mock server
         run: |
           set -euo pipefail
