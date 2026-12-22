@@ -27,7 +27,7 @@ public struct PrivacySettingsView: View {
         coordinator.serverProfile?.name ?? coordinator.setup.serverName
     }
 
-    var body: some View {
+    public var body: some View {
         List {
             Section(header: Text("Your privacy")) {
                 PrivacyStatementRow(
@@ -172,7 +172,7 @@ struct PrivacyStatementRow: View {
         ThemeColors.resolved(for: colorScheme)
     }
 
-    var body: some View {
+    public var body: some View {
         HStack(alignment: .top, spacing: 12) {
             SettingsSymbolTile(systemName: symbol, color: .gray, size: 30)
             VStack(alignment: .leading, spacing: 4) {

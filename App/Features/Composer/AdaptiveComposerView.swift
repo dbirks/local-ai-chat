@@ -18,7 +18,7 @@ public struct AdaptiveComposerView: View {
     let onOpenModalityModels: () -> Void
 
     @Namespace private var glassNS
-    @FocusState private var composerFocused = false
+    @FocusState private var composerFocused: Bool
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.horizontalSizeClass) private var horizontalSizeClass
     @Environment(\.accessibilityReduceMotion) private var reduceMotion

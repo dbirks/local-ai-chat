@@ -82,7 +82,7 @@ public struct ModelEditorView: View {
         Array(repeating: GridItem(.flexible(), spacing: 4), count: 6)
     }
 
-    var body: some View {
+    public var body: some View {
         VStack(spacing: 0) {
             VStack(spacing: 8) {
                 ResolvedModelIconTile(model: previewModel, size: GlassTokens.tileSizeEditor)

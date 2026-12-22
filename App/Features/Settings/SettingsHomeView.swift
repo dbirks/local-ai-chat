@@ -58,7 +58,7 @@ public struct SettingsHomeView: View {
         "Your chats go to \(serverName) and your iCloud. Nowhere else."
     }
 
-    var body: some View {
+    public var body: some View {
         NavigationStack(path: $path) {
             List {
                 Section(header: Text(serverName)) {
@@ -214,7 +214,7 @@ struct SettingsRowContent: View {
         ThemeColors.resolved(for: colorScheme)
     }
 
-    var body: some View {
+    public var body: some View {
         HStack(spacing: 12) {
             SettingsSymbolTile(systemName: symbol, color: color, size: 30)
 
@@ -251,7 +251,7 @@ struct SettingsSymbolTile: View {
 
     @Environment(\.colorScheme) private var colorScheme
 
-    var body: some View {
+    public var body: some View {
         let pair = ThemeColors.resolved(for: colorScheme).tilePair(for: color)
         return RoundedRectangle(cornerRadius: size * 0.27, style: .continuous)
             .fill(pair.background)
@@ -301,7 +301,7 @@ struct FamilySettingsPlaceholderView: View {
         ThemeColors.resolved(for: colorScheme)
     }
 
-    var body: some View {
+    public var body: some View {
         List {
             Section(header: Text("Status")) {
                 VStack(alignment: .leading, spacing: 6) {

@@ -38,7 +38,7 @@ public struct AppearanceSettingsView: View {
         )
     }
 
-    var body: some View {
+    public var body: some View {
         List {
             Section(header: Text("Appearance")) {
                 Picker("Mode", selection: appearanceBinding) {

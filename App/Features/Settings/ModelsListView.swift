@@ -27,7 +27,7 @@ public struct ModelsListView: View {
         coordinator.serverProfile?.name ?? coordinator.setup.serverName
     }
 
-    var body: some View {
+    public var body: some View {
         List {
             Section(header: Text("Chat")) {
                 modelRows(store.chatModels)
@@ -127,7 +127,7 @@ struct ModelListRow: View {
         return text
     }
 
-    var body: some View {
+    public var body: some View {
         HStack(spacing: 12) {
             ResolvedModelIconTile(model: model, size: GlassTokens.tileSizeRow)
 
@@ -182,7 +182,7 @@ struct ModelCapabilityBadge: View {
 
     @Environment(\.colorScheme) private var colorScheme
 
-    var body: some View {
+    public var body: some View {
         let theme = ThemeColors.resolved(for: colorScheme)
         return Image(systemName: systemName)
             .font(.caption2.weight(.semibold))
@@ -203,7 +203,7 @@ struct ResolvedModelIconTile: View {
     @State private var photoData: Data?
     @State private var loadedAssetID: String?
 
-    var body: some View {
+    public var body: some View {
         ModelIconTile(
             icon: model.icon,
             color: model.color,
