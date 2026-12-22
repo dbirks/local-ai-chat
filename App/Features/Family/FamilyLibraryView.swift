@@ -101,7 +101,7 @@ public struct FamilyLibraryView: View {
         )
     }
 
-    var body: some View {
+    public var body: some View {
         Form {
             if let message = coordinator.familyStore.errorMessage, !message.isEmpty {
                 Section {

@@ -60,8 +60,8 @@ public final class AppDeepLinkRouter {
 /// Shortcuts output — without opening the app. Secrets come from the
 /// on-device Keychain and the request goes only to the user's own server.
 struct AskHomelabIntent: AppIntent {
-    static var title: LocalizedStringResource = "Ask homelab"
-    static var description = IntentDescription(
+    static let title: LocalizedStringResource = "Ask homelab"
+    static let description = IntentDescription(
         "Send a prompt to your self-hosted AI server and get the answer spoken or shown by Siri."
     )
     static let openAppWhenRun = false
@@ -88,8 +88,8 @@ struct AskHomelabIntent: AppIntent {
 
 /// Opens the app on the Live Voice screen.
 struct StartLiveVoiceIntent: AppIntent {
-    static var title: LocalizedStringResource = "Start live voice"
-    static var description = IntentDescription("Open a live voice conversation with your homelab.")
+    static let title: LocalizedStringResource = "Start live voice"
+    static let description = IntentDescription("Open a live voice conversation with your homelab.")
     static let openAppWhenRun = true
 
     func perform() async throws -> some IntentResult {
@@ -100,8 +100,8 @@ struct StartLiveVoiceIntent: AppIntent {
 
 /// Opens the app with the dictation bar listening.
 struct StartDictationIntent: AppIntent {
-    static var title: LocalizedStringResource = "Start dictation"
-    static var description = IntentDescription("Start speaking a dictation in Local AI Chat.")
+    static let title: LocalizedStringResource = "Start dictation"
+    static let description = IntentDescription("Start speaking a dictation in Local AI Chat.")
     static let openAppWhenRun = true
 
     func perform() async throws -> some IntentResult {
@@ -112,8 +112,8 @@ struct StartDictationIntent: AppIntent {
 
 /// Opens the app on a fresh chat.
 struct NewChatIntent: AppIntent {
-    static var title: LocalizedStringResource = "New chat"
-    static var description = IntentDescription("Start a new chat in Local AI Chat.")
+    static let title: LocalizedStringResource = "New chat"
+    static let description = IntentDescription("Start a new chat in Local AI Chat.")
     static let openAppWhenRun = true
 
     func perform() async throws -> some IntentResult {

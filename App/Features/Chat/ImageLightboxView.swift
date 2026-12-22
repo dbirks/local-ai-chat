@@ -26,7 +26,6 @@ public struct ImageLightboxView: View {
     @Environment(\.colorScheme) private var colorScheme
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.accessibilityReduceTransparency) private var reduceTransparency
-    @Environment(\.safeAreaInsets) private var safeAreaInsets
 
     public init(
         imageData: Data,
@@ -80,7 +79,7 @@ public struct ImageLightboxView: View {
                 }
             }
             .padding(.horizontal, 12)
-            .padding(.top, safeAreaInsets.top + 64)
+            .padding(.top, 64)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
 
             bottomBar
@@ -90,7 +89,7 @@ public struct ImageLightboxView: View {
         .overlay(alignment: .topTrailing) {
             closeButton
                 .padding(.trailing, 16)
-                .padding(.top, safeAreaInsets.top + 8)
+                .padding(.top, 8)
         }
         .task(id: imageData) { prepareImage() }
         .task(id: saveRequest) { await performSaveIfRequested() }

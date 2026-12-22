@@ -40,7 +40,7 @@ public struct CloudSharingSheet: UIViewControllerRepresentable {
         container: CKContainer = CKContainer(identifier: CloudKitSchema.containerID),
         onShareChanged: @escaping () -> Void = {},
         onShareStopped: @escaping () -> Void = {},
-        onError: @escaping (Error) -> Void = {}
+        onError: @escaping (Error) -> Void = { _ in }
     ) {
         self.share = share
         self.container = container
@@ -61,7 +61,7 @@ public struct CloudSharingSheet: UIViewControllerRepresentable {
         // The share and container are stable for the lifetime of this sheet.
     }
 
-    func makeCoordinator() -> Coordinator {
+    public func makeCoordinator() -> Coordinator {
         Coordinator(
             onShareChanged: onShareChanged,
             onShareStopped: onShareStopped,
@@ -70,7 +70,7 @@ public struct CloudSharingSheet: UIViewControllerRepresentable {
     }
 
     @MainActor
-    final class Coordinator: NSObject, UICloudSharingControllerDelegate {
+    public final class Coordinator: NSObject, UICloudSharingControllerDelegate {
         private let onShareChanged: () -> Void
         private let onShareStopped: () -> Void
         private let onError: (Error) -> Void

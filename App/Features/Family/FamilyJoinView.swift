@@ -69,7 +69,7 @@ public struct FamilyJoinView: View {
         #endif
     }
 
-    var body: some View {
+    public var body: some View {
         #if canImport(CloudKit)
         joinContent
             .onReceive(shareRouter.$pendingShareMetadata) { metadata in
