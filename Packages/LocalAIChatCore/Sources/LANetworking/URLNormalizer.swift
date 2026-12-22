@@ -130,7 +130,7 @@ public enum URLNormalizer {
         } else {
             combined = (basePath.isEmpty ? "" : basePath + "/") + "v1/" + requestedPath
         }
-        components.path = combined.isEmpty ? "/" : "/" + combined
+        components.path = combined.isEmpty ? "/" : (combined.hasPrefix("/") ? combined : "/" + combined)
         if let model {
             components.queryItems = [URLQueryItem(name: "model", value: model)]
         }

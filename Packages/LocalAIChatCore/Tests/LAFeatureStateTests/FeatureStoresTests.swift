@@ -339,6 +339,7 @@ private struct MockTitleGenerator: TitleGenerating {
     let persistence = MockPersistence()
     let discovery = MockDiscovery()
     let store = FamilyStore(family: family, discovery: discovery, persistence: persistence)
+    await store.refresh()
 
     store.acceptInvite()
     #expect(store.state.joinStep == .reachServer)

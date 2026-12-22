@@ -44,7 +44,7 @@ struct SSEParserTests {
     func splitCRLF() throws {
         var parser = SSEParser()
         #expect(try parser.consume("data: x\r").isEmpty)
-        #expect(try parser.consume("\ndata: y\n\n") == [SSEEvent(data: "x"), SSEEvent(data: "y")])
+        #expect(try parser.consume("\ndata: y\n\n") == [SSEEvent(data: "x\ny")])
     }
 
     @Test("[DONE] stops the stream and swallows later data")
@@ -99,8 +99,8 @@ struct SSEParserTests {
         _ = try parser.consume("data: partial")
         parser.reset()
         #expect(!parser.isDone)
-        #expect(try parser.finish().isEmpty)
         #expect(try parser.consume("data: fresh\n\n") == [SSEEvent(data: "fresh")])
+        #expect(try parser.finish().isEmpty)
     }
 }
 

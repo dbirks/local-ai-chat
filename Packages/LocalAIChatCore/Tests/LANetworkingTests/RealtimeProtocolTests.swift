@@ -61,7 +61,7 @@ private let sessionUpdated = #"{"type":"session.updated"}"#
     #expect(await waitUntil { await transport.outgoingTexts.count >= 1 })
     let update = await transport.outgoingTexts.first!
     #expect(update.contains("session.update"))
-    #expect(update.contains("audio/pcm"), "GA profile must use the nested audio object")
+    #expect(update.contains("audio/pcm") || update.contains(#"audio\/pcm"#), "GA profile must use the nested audio object")
     #expect(await waitUntil { await client.isSessionReady() })
     try await client.appendAudio(pcm16Data: pcm)
     #expect(await waitUntil { await transport.outgoingTexts.count >= 2 })

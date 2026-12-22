@@ -93,7 +93,7 @@ public enum ModelNameTidier {
         if let known = special[lower] {
             return known
         }
-        if lower.range(of: #"^[0-9]+(?:\.[0-9]+)?[bm]$"#, options: .regularExpression) != nil {
+        if lower.range(of: #"^a?[0-9]+(?:\.[0-9]+)?[bm]$"#, options: .regularExpression) != nil {
             return lower.uppercased()
         }
         if lower.range(of: #"^v[0-9]+(?:\.[0-9]+)*$"#, options: .regularExpression) != nil {
