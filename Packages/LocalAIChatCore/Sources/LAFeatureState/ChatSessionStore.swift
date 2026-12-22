@@ -244,11 +244,11 @@ public final class ChatSessionStore {
 
     private func preferredModelID(for modality: FeatureModality) -> String {
         if let selectedModelID { return selectedModelID }
-        if modality == .imageGeneration, let imageModelID = capabilities.effectiveModelID(.imageGeneration) {
+        if modality == .imageGeneration, let imageModelID = capabilities.effectiveModelID(for: .imageGeneration) {
             return imageModelID
         }
         if let defaultModelID = activeConversation?.defaultModelID { return defaultModelID }
-        return capabilities.effectiveModelID(modality) ?? ""
+        return capabilities.effectiveModelID(for: modality) ?? ""
     }
 
     private func startReply(

@@ -188,7 +188,7 @@ private func makeCustomization() -> ModelCustomization {
     try await repository.applyRemoteConversation(conversation)
     let message = makeMessage(conversation: conversation)
 
-    try manager.dbWriter.write { db in
+    try await manager.dbWriter.write { db in
         try db.execute(sql: """
         CREATE TRIGGER reject_outbox_insert
         BEFORE INSERT ON sync_outbox

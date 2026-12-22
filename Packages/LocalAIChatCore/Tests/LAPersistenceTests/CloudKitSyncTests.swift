@@ -102,28 +102,26 @@ private func makePair(
 private func expectSchemaError(
     _ expected: CloudKitSchemaError,
     _ body: () throws -> Void,
-    file: StaticString = #filePath,
-    line: UInt = #line
+    sourceLocation: SourceLocation = #_sourceLocation
 ) {
     do {
         try body()
-        Issue.record("Expected \(expected)", file: file, line: line)
+        Issue.record("Expected \(expected)", sourceLocation: sourceLocation)
     } catch {
-        #expect(error as? CloudKitSchemaError == expected, file: file, line: line)
+        #expect(error as? CloudKitSchemaError == expected, sourceLocation: sourceLocation)
     }
 }
 
 private func expectSyncError(
     _ expected: CloudSyncError,
     _ body: () async throws -> Void,
-    file: StaticString = #filePath,
-    line: UInt = #line
+    sourceLocation: SourceLocation = #_sourceLocation
 ) async {
     do {
         try await body()
-        Issue.record("Expected \(expected)", file: file, line: line)
+        Issue.record("Expected \(expected)", sourceLocation: sourceLocation)
     } catch {
-        #expect(error as? CloudSyncError == expected, file: file, line: line)
+        #expect(error as? CloudSyncError == expected, sourceLocation: sourceLocation)
     }
 }
 

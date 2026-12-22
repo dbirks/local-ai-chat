@@ -41,7 +41,7 @@ import LAPersistence
 
     let original = Data([0, 1, 2, 127, 128, 255])
     let url = try await store.saveAsset(original, assetID: "generated-image.png")
-    #expect(url.parentDirectory == directory)
+    #expect(url.deletingLastPathComponent().standardizedFileURL == directory.standardizedFileURL)
     #expect(try await store.loadAsset(assetID: "generated-image.png") == original)
     #expect(await store.existingAssetURL(for: "generated-image.png") == url)
     #expect(await store.containsAsset(assetID: "generated-image.png"))
