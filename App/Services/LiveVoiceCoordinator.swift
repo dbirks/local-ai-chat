@@ -201,7 +201,8 @@ public final class LiveVoiceCoordinator {
         let levels = audio.amplitude
 
         let eventTask = Task { @MainActor [weak self] in
-            for await event in client.events {
+            let eventStream = await client.events
+            for await event in eventStream {
                 guard let self, self.sessionID == session else { break }
                 await self.handle(event, session: session, client: client, audio: audio)
             }

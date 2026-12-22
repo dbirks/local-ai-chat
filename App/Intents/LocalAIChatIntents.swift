@@ -75,11 +75,11 @@ struct AskHomelabIntent: AppIntent {
     func perform() async throws -> some IntentResult & ReturnsValue<String> & ProvidesDialog {
         do {
             let answer = try await HomelabChatQuery.run(prompt: prompt)
-            return .result(value: answer, dialog: IntentDialog(answer))
+            return .result(value: answer, dialog: IntentDialog(stringLiteral: answer))
         } catch let failure as HomelabIntentFailure {
             // Siri speaks the reason; Shortcuts receives an empty output so
             // downstream actions can branch on it.
-            return .result(value: "", dialog: IntentDialog(failure.reason))
+            return .result(value: "", dialog: IntentDialog(stringLiteral: failure.reason))
         }
     }
 }
@@ -93,7 +93,7 @@ struct StartLiveVoiceIntent: AppIntent {
     static let openAppWhenRun = true
 
     func perform() async throws -> some IntentResult {
-        AppDeepLinkRouter.shared.route(.startLiveVoice)
+        await AppDeepLinkRouter.shared.route(.startLiveVoice)
         return .result()
     }
 }
@@ -105,7 +105,7 @@ struct StartDictationIntent: AppIntent {
     static let openAppWhenRun = true
 
     func perform() async throws -> some IntentResult {
-        AppDeepLinkRouter.shared.route(.startDictation)
+        await AppDeepLinkRouter.shared.route(.startDictation)
         return .result()
     }
 }
@@ -117,7 +117,7 @@ struct NewChatIntent: AppIntent {
     static let openAppWhenRun = true
 
     func perform() async throws -> some IntentResult {
-        AppDeepLinkRouter.shared.route(.newChat)
+        await AppDeepLinkRouter.shared.route(.newChat)
         return .result()
     }
 }
@@ -263,7 +263,7 @@ private enum HomelabChatQuery {
         guard let url = URLNormalizer.endpointURL(baseURL: config.baseURL, endpoint: .models) else {
             return nil
         }
-        let request = makeRequest(url: url, method: "GET", config: config)
+        var request = makeRequest(url: url, method: "GET", config: config)
         request.timeoutInterval = requestTimeout
         let response = try await URLSessionHTTPTransport().data(for: request)
         guard (200..<300).contains(response.statusCode),

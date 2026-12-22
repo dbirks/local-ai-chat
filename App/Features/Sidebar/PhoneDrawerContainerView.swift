@@ -63,13 +63,15 @@ public struct PhoneDrawerContainerView<Sidebar: View, MainContent: View>: View {
                         // Keep row swipe-to-delete and vertical list
                         // scrolling independent of the drawer gesture.
                         Color.clear
-                            .frame(width: 28, maxHeight: .infinity)
+                            .frame(width: 28)
+                            .frame(maxHeight: .infinity)
                             .contentShape(Rectangle())
                             .gesture(closeGesture(drawerWidth: drawerWidth))
                             .accessibilityHidden(true)
                     }
                 }
-                .frame(width: drawerWidth, maxHeight: .infinity)
+                .frame(width: drawerWidth)
+                .frame(maxHeight: .infinity)
                 .offset(x: offset)
                 .clipShape(Rectangle())
                 .shadow(
@@ -81,7 +83,8 @@ public struct PhoneDrawerContainerView<Sidebar: View, MainContent: View>: View {
 
                 if !isOpen {
                     Color.clear
-                        .frame(width: 28, maxHeight: .infinity)
+                        .frame(width: 28)
+                        .frame(maxHeight: .infinity)
                         .contentShape(Rectangle())
                         .gesture(openGesture(drawerWidth: drawerWidth))
                         .accessibilityHidden(true)
