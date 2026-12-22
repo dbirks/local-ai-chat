@@ -50,7 +50,7 @@ public struct RobotGlyph: View {
             let eyeDiameter = max(2.0, size * 0.10)
             ZStack {
                 RobotGlyphShape()
-                    .stroke(lineWidth: max(1.5, size * 0.07), lineCap: .round)
+                    .stroke(style: StrokeStyle(lineWidth: max(1.5, size * 0.07), lineCap: .round))
 
                 HStack(spacing: size * 0.20) {
                     Circle().frame(width: eyeDiameter, height: eyeDiameter)

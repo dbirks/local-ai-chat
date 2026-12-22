@@ -6,7 +6,7 @@ import LACModels
 extension Color {
     /// Builds a color from a 0xRRGGBB literal. Private to this file so other
     /// theme files cannot collide with a shared helper.
-    private init(hex: UInt32, alpha: Double = 1) {
+    fileprivate init(hex: UInt32, alpha: Double = 1) {
         self.init(
             red: Double((hex >> 16) & 0xFF) / 255.0,
             green: Double((hex >> 8) & 0xFF) / 255.0,

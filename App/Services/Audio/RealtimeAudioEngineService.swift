@@ -274,14 +274,14 @@ public final class RealtimeAudioEngineService: RealtimeAudioTransportService, @u
         let estimatedFrames = Int(Double(inputBuffer.frameLength) * Self.targetSampleRate / inputRate) + 1_024
         guard let output = AVAudioPCMBuffer(
             pcmFormat: targetFormat,
-            frameCapacity: max(1_024, estimatedFrames)
+            frameCapacity: AVAudioFrameCount(max(1_024, estimatedFrames))
         ) else { return }
 
         var inputProvided = false
         var conversionError: NSError?
         let status = converter.convert(to: output, error: &conversionError) { _, inputStatus in
             if inputProvided {
-                inputStatus.pointee = .inputHasNoDataNow
+                inputStatus.pointee = .noDataNow
                 return nil
             }
             inputProvided = true
@@ -289,10 +289,12 @@ public final class RealtimeAudioEngineService: RealtimeAudioTransportService, @u
             return inputBuffer
         }
         if conversionError != nil || status == .error { return }
+        let outputBuffers = UnsafeMutableAudioBufferListPointer(output.mutableAudioBufferList)
         guard output.frameLength > 0,
-              let source = output.audioBufferList.pointee.mBuffers[0].mData else { return }
+              let firstBuffer = outputBuffers.first,
+              let source = firstBuffer.mData else { return }
         let bytesPerFrame = Int(targetFormat.streamDescription.pointee.mBytesPerFrame)
-        let byteCount = output.frameLength * bytesPerFrame
+        let byteCount = Int(output.frameLength) * bytesPerFrame
         guard byteCount > 0, byteCount % 2 == 0 else { return }
         let converted = Data(bytes: source, count: byteCount)
 
@@ -348,10 +350,11 @@ public final class RealtimeAudioEngineService: RealtimeAudioTransportService, @u
     private func makePlaybackBuffer(_ samples: [Int16]) -> AVAudioPCMBuffer? {
         guard let buffer = AVAudioPCMBuffer(
             pcmFormat: targetFormat,
-            frameCapacity: max(1, samples.count)
+            frameCapacity: AVAudioFrameCount(max(1, samples.count))
         ) else { return nil }
-        buffer.frameLength = samples.count
-        guard !samples.isEmpty, let destination = buffer.audioBufferList.pointee.mBuffers[0].mData else {
+        buffer.frameLength = AVAudioFrameCount(samples.count)
+        let buffers = UnsafeMutableAudioBufferListPointer(buffer.mutableAudioBufferList)
+        guard !samples.isEmpty, let destination = buffers.first?.mData else {
             return nil
         }
         samples.withUnsafeBufferPointer { pointer in
@@ -373,29 +376,36 @@ public final class RealtimeAudioEngineService: RealtimeAudioTransportService, @u
         let interruption = NotificationCenter.default.addObserver(
             forName: AVAudioSession.interruptionNotification,
             object: nil,
-            queue: stateQueue
+            queue: nil
         ) { [weak self] notification in
-            self?.handleInterruption(notification)
+            guard let self else { return }
+            let type = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt
+            let options = notification.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0
+            self.stateQueue.async {
+                self.handleInterruption(typeRawValue: type, optionsRawValue: options)
+            }
         }
         observers.append(interruption)
         let routeChange = NotificationCenter.default.addObserver(
             forName: AVAudioSession.routeChangeNotification,
             object: nil,
-            queue: stateQueue
+            queue: nil
         ) { [weak self] _ in
-            self?.handleRouteChange()
+            guard let self else { return }
+            self.stateQueue.async {
+                self.handleRouteChange()
+            }
         }
         observers.append(routeChange)
     }
 
-    private func handleInterruption(_ notification: Notification) {
-        guard let type = notification.userInfo?[AVAudioSessionInterruptionTypeKey] as? UInt else { return }
-        if type == AVAudioSessionInterruptionType.began.rawValue {
+    private func handleInterruption(typeRawValue: UInt?, optionsRawValue: UInt) {
+        guard let type = typeRawValue else { return }
+        if type == AVAudioSession.InterruptionType.began.rawValue {
             resumeAfterInterruption = running
             pauseForSystemLocked()
-        } else if type == AVAudioSessionInterruptionType.ended.rawValue {
-            let options = notification.userInfo?[AVAudioSessionInterruptionOptionKey] as? UInt ?? 0
-            let shouldResume = options & AVAudioSession.InterruptionOptions.shouldResume.rawValue != 0
+        } else if type == AVAudioSession.InterruptionType.ended.rawValue {
+            let shouldResume = optionsRawValue & AVAudioSession.InterruptionOptions.shouldResume.rawValue != 0
             if shouldResume, resumeAfterInterruption {
                 resumeAfterInterruption = false
                 try? resumeLocked()
@@ -444,12 +454,11 @@ public final class RealtimeAudioEngineService: RealtimeAudioTransportService, @u
                 channels: sourceFormat.channelCount,
                 interleaved: sourceFormat.isInterleaved
             )
-            self.frameLength = buffer.frameLength
+            self.frameLength = Int(buffer.frameLength)
             var copied = Data()
             var sizes: [Int] = []
-            let list = buffer.audioBufferList.pointee
-            for index in 0..<Int(list.mNumberBuffers) {
-                let audioBuffer = list.mBuffers[index]
+            let buffers = UnsafeMutableAudioBufferListPointer(buffer.mutableAudioBufferList)
+            for audioBuffer in buffers {
                 guard let source = audioBuffer.mData else { return nil }
                 let count = Int(audioBuffer.mDataByteSize)
                 copied.append(Data(bytes: source, count: count))
@@ -461,14 +470,18 @@ public final class RealtimeAudioEngineService: RealtimeAudioTransportService, @u
 
         func makeBuffer() -> AVAudioPCMBuffer? {
             guard let format = format.makeFormat(),
-                  let buffer = AVAudioPCMBuffer(pcmFormat: format, frameLength: frameLength) else {
+                  let buffer = AVAudioPCMBuffer(
+                    pcmFormat: format,
+                    frameCapacity: AVAudioFrameCount(max(1, frameLength))
+                  ) else {
                 return nil
             }
-            let list = buffer.audioBufferList.pointee
+            buffer.frameLength = AVAudioFrameCount(frameLength)
+            let buffers = UnsafeMutableAudioBufferListPointer(buffer.mutableAudioBufferList)
             var offset = 0
             for index in 0..<bufferSizes.count {
-                guard index < Int(list.mNumberBuffers), offset + bufferSizes[index] <= data.count,
-                      let destination = list.mBuffers[index].mData else { return nil }
+                guard index < buffers.count, offset + bufferSizes[index] <= data.count,
+                      let destination = buffers[index].mData else { return nil }
                 let count = bufferSizes[index]
                 if count > 0 {
                     data.withUnsafeBytes { raw in

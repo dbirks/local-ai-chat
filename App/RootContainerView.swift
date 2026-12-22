@@ -89,10 +89,10 @@ public struct RootContainerView: View {
                 }
             )
         ) {
-            if let selectedLightboxImage {
+            if let lightboxItem = selectedLightboxImage {
                 ImageLightboxView(
-                    imageData: selectedLightboxImage.data,
-                    revisedPrompt: selectedLightboxImage.prompt,
+                    imageData: lightboxItem.data,
+                    revisedPrompt: lightboxItem.prompt,
                     onDismiss: { selectedLightboxImage = nil }
                 )
             } else {

@@ -121,10 +121,10 @@ public struct StreamingMarkdownBuffer: Equatable, Sendable {
                     finalized.append(
                         Self.makeCodeBlock(
                             id: "markdown-block-\(finalized.count)",
+                            language: codeLanguage,
                             openingLine: codeOpeningLine,
                             codeLines: codeLines,
                             closingLine: line,
-                            language: codeLanguage,
                             isStreaming: false
                         )
                     )
@@ -175,10 +175,10 @@ public struct StreamingMarkdownBuffer: Equatable, Sendable {
         if activeFence != nil {
             let block = Self.makeCodeBlock(
                 id: "markdown-block-\(finalized.count)",
+                language: codeLanguage,
                 openingLine: codeOpeningLine,
                 codeLines: codeLines,
                 closingLine: nil,
-                language: codeLanguage,
                 isStreaming: isStreaming
             )
             if isStreaming {

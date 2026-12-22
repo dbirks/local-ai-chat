@@ -54,10 +54,6 @@ public final class ReadAloudCoordinator {
         }
     }
 
-    deinit {
-        observationTask?.cancel()
-    }
-
     /// Starts a new speech request, or resumes the paused message when the same
     /// message is tapped again. Stale requests cannot start playback after a
     /// newer request or dismissal.
