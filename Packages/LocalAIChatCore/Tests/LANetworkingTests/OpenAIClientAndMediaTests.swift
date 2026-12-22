@@ -39,7 +39,9 @@ final class MockStreamingTransport: HTTPTransport, @unchecked Sendable {
         record(request)
         let chunks = byteChunks
         let stream = AsyncThrowingStream<UInt8, Error> { continuation in
-            for chunk in chunks { continuation.yield(contentsOf: chunk) }
+            for chunk in chunks {
+                for byte in chunk { continuation.yield(byte) }
+            }
             continuation.finish()
         }
         return (stream, byteResponse)
@@ -201,7 +203,10 @@ struct MediaClientTests {
         _ = try await client.synthesizeSpeech(
             config: testConfig, modelID: "tts", input: "# Title\n**bold** and `code`"
         )
-        guard let body = transport.requests.first?.httpBody else { return Issue.record("no request") }
+        guard let body = transport.requests.first?.httpBody else {
+            Issue.record("no request")
+            return
+        }
         let object = try JSONSerialization.jsonObject(with: body) as? [String: Any]
         #expect(object?["input"] as? String == "Title bold and")
     }

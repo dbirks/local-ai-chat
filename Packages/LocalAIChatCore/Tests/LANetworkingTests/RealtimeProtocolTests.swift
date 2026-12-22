@@ -19,23 +19,23 @@ final class MockWebSocketTransport: WebSocketTransport, @unchecked Sendable {
         return outgoing.compactMap { if case .text(let text) = $0 { text } else { nil } }
     }
     func send(_ message: WebSocketMessage) async throws {
-        lock.lock(); outgoing.append(message); lock.unlock()
+        lock.withLock { outgoing.append(message) }
     }
     func receive() async throws -> WebSocketMessage {
         let deadline = ContinuousClock.now + .milliseconds(500)
         while ContinuousClock.now < deadline {
-            lock.lock()
-            let message = incoming.isEmpty ? nil : incoming.removeFirst()
-            if message != nil { delivered += 1 }
-            let isClosed = closed
-            lock.unlock()
+            let (message, isClosed): (WebSocketMessage?, Bool) = lock.withLock {
+                let msg = incoming.isEmpty ? nil : incoming.removeFirst()
+                if msg != nil { delivered += 1 }
+                return (msg, closed)
+            }
             if let message { return message }
             if isClosed { throw CancellationError() }
             try await Task.sleep(for: .milliseconds(5))
         }
         throw CancellationError()
     }
-    func close() async { lock.lock(); closed = true; lock.unlock() }
+    func close() async { lock.withLock { closed = true } }
 }
 private func waitUntil(_ condition: () async -> Bool) async -> Bool {
     let deadline = ContinuousClock.now + .seconds(2)
@@ -71,7 +71,7 @@ private let sessionUpdated = #"{"type":"session.updated"}"#
     // Drain every queued message; the mock idles out and the stream finishes.
     #expect(await waitUntil { await transport.deliveredCount >= 4 })
     var events: [RealtimeEvent] = []
-    for await event in client.events { events.append(event) }
+    for await event in await client.events { events.append(event) }
     #expect(events == [.connected, .sessionReady, .assistantAudioDelta(pcm),
                        .responseCompleted, .disconnected])
 }
@@ -87,7 +87,7 @@ private let sessionUpdated = #"{"type":"session.updated"}"#
     await client.start()
     #expect(await waitUntil { await transport.deliveredCount >= 6 })
     var events: [RealtimeEvent] = []
-    for await event in client.events { events.append(event) }
+    for await event in await client.events { events.append(event) }
     #expect(events.filter { $0 == .assistantAudioDelta(pcm) }.count == 2,
             "binary frames and legacy JSON deltas both become audio deltas")
     #expect(events.contains(.assistantTranscriptDelta("hello")))
@@ -117,7 +117,7 @@ private let sessionUpdated = #"{"type":"session.updated"}"#
     #expect(await transport.outgoingTexts[1].contains("input_audio_format"))
     #expect(await waitUntil { await transport.deliveredCount >= 2 })
     var events: [RealtimeEvent] = []
-    for await event in client.events { events.append(event) }
+    for await event in await client.events { events.append(event) }
     #expect(!events.contains(.error("unsupported")),
             "the fallback retry must not surface the first error")
 }
@@ -141,7 +141,7 @@ private let sessionUpdated = #"{"type":"session.updated"}"#
     #expect(await waitUntil { await transport.outgoingTexts.count >= 2 })
     await client.close()
     var events: [RealtimeEvent] = []
-    for await event in client.events { events.append(event) }
+    for await event in await client.events { events.append(event) }
     #expect(events.contains(.userSpeechStarted))
     #expect(await transport.outgoingTexts.contains(#"{"type":"response.cancel"}"#))
 }

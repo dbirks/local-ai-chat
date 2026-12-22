@@ -33,7 +33,7 @@ import Foundation
 }
 
 @Test func endpointURLAddsV1ExactlyOnce() throws {
-    let bare = try #require(URL(url: URLNormalizer.normalize("http://host.local")!.absoluteString))
+    let bare = try #require(URL(string: URLNormalizer.normalize("http://host.local")!.absoluteString))
     let models = try #require(URLNormalizer.modelsURL(baseURL: bare))
     #expect(models.absoluteString == "http://host.local/v1/models")
 

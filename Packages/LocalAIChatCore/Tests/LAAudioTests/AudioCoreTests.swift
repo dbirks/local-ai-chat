@@ -206,7 +206,12 @@ struct AudioMeteringTests {
         for _ in 0..<5 { _ = meter.append(level: 1.0) }
         #expect(meter.bars.count == 4)
         // Amplitude after n unit steps: 1 - 0.65^n; the ring holds steps 2...5.
-        let expected = [1 - pow(0.65, 2), 1 - pow(0.65, 3), 1 - pow(0.65, 4), 1 - pow(0.65, 5)]
+        let expected: [Double] = [
+            1 - Foundation.pow(0.65, 2.0),
+            1 - Foundation.pow(0.65, 3.0),
+            1 - Foundation.pow(0.65, 4.0),
+            1 - Foundation.pow(0.65, 5.0),
+        ]
         for (got, want) in zip(meter.bars, expected) {
             #expect(abs(Double(got) - want) < 1e-5)
         }

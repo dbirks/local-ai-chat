@@ -27,13 +27,12 @@ final class MockHTTPTransport: HTTPTransport, @unchecked Sendable {
     }
 
     func data(for request: URLRequest) async throws -> HTTPResponseData {
-        lock.lock()
-        recorded.append(request)
-        let response = pending.isEmpty
-            ? HTTPResponseData(statusCode: 404, headers: [:], body: Data())
-            : pending.removeFirst()
-        lock.unlock()
-        return response
+        lock.withLock {
+            recorded.append(request)
+            return pending.isEmpty
+                ? HTTPResponseData(statusCode: 404, headers: [:], body: Data())
+                : pending.removeFirst()
+        }
     }
 
     func upload(for request: URLRequest, fromFile fileURL: URL) async throws -> HTTPResponseData {

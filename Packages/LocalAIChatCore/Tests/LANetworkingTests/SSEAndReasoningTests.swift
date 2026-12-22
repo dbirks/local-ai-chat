@@ -34,9 +34,9 @@ struct SSEParserTests {
         // Slice inside the multi-byte "é" (0xC3 0xA9).
         let index = try #require(payload.firstIndex(of: 0xC3))
         var events: [SSEEvent] = []
-        events += try parser.consume(Data(payload[..<index + 1]))
+        events += try parser.consume(Data(payload[..<(index + 1)]))
         #expect(events.isEmpty)
-        events += try parser.consume(Data(payload[index + 1...]))
+        events += try parser.consume(Data(payload[(index + 1)...]))
         #expect(events == [SSEEvent(data: "café")])
     }
 
