@@ -112,7 +112,7 @@ private struct MockStreamError: Error, Sendable {
 
 private struct MockStreaming: ChatStreamingServicing {
     let chunks: [ChatStreamChunk]
-    let failure: MockStreamError? = nil
+    var failure: MockStreamError? = nil
 
     func streamReply(
         conversationID: UUID,
