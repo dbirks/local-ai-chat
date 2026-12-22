@@ -205,7 +205,7 @@ public actor CloudSyncMockStore {
 
     public func inviteParticipant(
         _ deviceID: String,
-        accountID: String = InMemoryCloudSyncTransport.participantAccountID,
+        accountID: String = CloudSyncMockStore.participantAccountID,
         permission: FamilyPermission = .chat
     ) {
         var device = ensureDevice(id: deviceID, accountID: accountID, role: .participant)
