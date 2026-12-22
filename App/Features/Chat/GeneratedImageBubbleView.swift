@@ -315,8 +315,8 @@ public struct GeneratedImageBubbleView: View {
         saveRequest = nil
         isSaving = false
         saveFeedback = nil
-        if let temporaryFileURL {
-            try? FileManager.default.removeItem(at: temporaryFileURL)
+        if let url = temporaryFileURL {
+            try? FileManager.default.removeItem(at: url)
             temporaryFileURL = nil
         }
     }
@@ -444,7 +444,7 @@ enum GeneratedImagePhotoSaver {
 
         do {
             try await PHPhotoLibrary.shared().performChanges { @Sendable in
-                _ = PHAssetChangeRequest.creationRequestForAssetFromImage(at: fileURL)
+                _ = PHAssetChangeRequest.creationRequestForAssetFromImage(atFileURL: fileURL)
             }
         } catch {
             throw GeneratedImageSaveError.writeFailed

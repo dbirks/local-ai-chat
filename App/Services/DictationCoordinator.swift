@@ -51,13 +51,12 @@ public final class DictationCoordinator {
         self.injectedStreaming = streaming
     }
 
-    deinit {
-        timerTask?.cancel()
-        levelsTask?.cancel()
-        transcriptionTask?.cancel()
-    }
-
     public var isPresented: Bool { phase != .idle }
+
+    private var isFailedPhase: Bool {
+        if case .failed = phase { return true }
+        return false
+    }
 
     /// The timer and waveform remain visible during the transcription upload.
     var elapsed: TimeInterval {
@@ -71,10 +70,10 @@ public final class DictationCoordinator {
     }
 
     public func start() async {
-        guard !isStarting, phase == .idle || phase == .failed else { return }
+        guard !isStarting, phase == .idle || isFailedPhase else { return }
         isStarting = true
         defer { isStarting = false }
-        let isRetry = phase == .failed
+        let isRetry = isFailedPhase
 
         // A failed session may still have an upload or a temporary WAV alive.
         invalidateOperation()
@@ -250,7 +249,7 @@ public final class DictationCoordinator {
         }
 
         let modelID = activeModelID
-        let task = Task { @MainActor [weak self] in
+        let task = Task<String?, Never> { @MainActor [weak self] in
             defer { try? FileManager.default.removeItem(at: audioURL) }
             guard let self else { return nil }
             do {

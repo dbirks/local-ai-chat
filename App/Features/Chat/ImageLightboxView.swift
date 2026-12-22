@@ -133,13 +133,13 @@ public struct ImageLightboxView: View {
                     pinchBaseMagnification = magnification
                 }
             }
-            .simultaneousGesture(
-                TapGesture(count: 2).onEnded { _ in
+            .simultaneously(
+                with: TapGesture(count: 2).onEnded { _ in
                     toggleZoom()
                 }
             )
-            .simultaneousGesture(
-                DragGesture(minimumDistance: 8)
+            .simultaneously(
+                with: DragGesture(minimumDistance: 8)
                     .onChanged { value in
                         // At 1x, dragging belongs to dismissal. At higher
                         // magnifications the pinch owns the image interaction.
@@ -377,8 +377,8 @@ public struct ImageLightboxView: View {
         saveRequest = nil
         isSaving = false
         saveFeedback = nil
-        if let temporaryFileURL {
-            try? FileManager.default.removeItem(at: temporaryFileURL)
+        if let url = temporaryFileURL {
+            try? FileManager.default.removeItem(at: url)
             temporaryFileURL = nil
         }
     }
