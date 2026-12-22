@@ -37,8 +37,8 @@ private func applyAssetFileProtection(to url: URL) throws {
     #if canImport(UIKit)
     try FileManager.default.setAttributes(
         [
-            .fileProtectionKey:
-                FileProtectionType.completeFileProtectionUntilFirstUserAuthentication
+            .protectionKey:
+                FileProtectionType.completeUntilFirstUserAuthentication
         ],
         ofItemAtPath: url.path
     )
