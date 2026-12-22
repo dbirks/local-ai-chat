@@ -1,32 +1,33 @@
 import SwiftUI
 import LACModels
+import LAFeatureState
 
 @main
 struct LocalAIChatApp: App {
+    @State private var coordinator = LiveAppFactory.makeCoordinator()
+
     var body: some Scene {
         WindowGroup {
-            PlaceholderRootView()
+            ThemedAppRoot(coordinator: coordinator)
+                .preferredColorScheme(coordinator.preferences.appearance.colorScheme)
+        }
+        .task {
+            await coordinator.bootstrap()
         }
     }
 }
 
-private struct PlaceholderRootView: View {
-    var body: some View {
-        ZStack {
-            Color(red: 14.0 / 255.0, green: 15.0 / 255.0, blue: 17.0 / 255.0)
-                .ignoresSafeArea()
+/// Resolves the injected theme from the app preference, falling back to the
+/// actual system scheme so “Match iPhone” remains dynamic.
+@MainActor
+private struct ThemedAppRoot: View {
+    let coordinator: AppCoordinator
 
-            RoundedRectangle(cornerRadius: 24, style: .continuous)
-                .fill(.ultraThinMaterial)
-                .frame(maxWidth: 320, maxHeight: 180)
-                .overlay {
-                    Text("Local AI Chat")
-                        .font(.title2.weight(.semibold))
-                        .foregroundStyle(.primary)
-                }
-        }
-        .preferredColorScheme(.dark)
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier("smoke-root")
+    @Environment(\.colorScheme) private var colorScheme
+
+    var body: some View {
+        let scheme = coordinator.preferences.appearance.colorScheme ?? colorScheme
+        return RootContainerView(coordinator: coordinator)
+            .environment(\.themeColors, ThemeColors.resolved(for: scheme))
     }
 }
