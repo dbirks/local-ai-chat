@@ -15,6 +15,7 @@ public final class ModelsSettingsStore {
     public var preferences: UserPreferences = UserPreferences()
     public var health: [FeatureModality: ModalityHealth] = [:]
     public var isRefreshing = false
+    public var lastLatencyMs: Int?
     public var errorMessage: String?
     public var baseURLString = ""
     public var apiKey: String?
@@ -151,10 +152,21 @@ public final class ModelsSettingsStore {
                 trustPin: trustSelfSignedCert
             )
             models = summary.models
-            health[.chat] = .available
+            lastLatencyMs = summary.latencyMs
+            markUndeterminedModalitiesAvailable()
             errorMessage = nil
         } catch {
             errorMessage = error.localizedDescription
+        }
+    }
+
+    /// Marks any modality not currently degraded as available once discovery succeeds.
+    public func markUndeterminedModalitiesAvailable() {
+        for modality in FeatureModality.allCases {
+            if case .degraded = health[modality] {
+                continue
+            }
+            health[modality] = .available
         }
     }
 

@@ -36,6 +36,8 @@ final class AppFlowScreenshotUITests: XCTestCase {
             homeAppeared || composerAppeared,
             "Neither chat-empty-home nor adaptive-composer appeared after preconfigured launch"
         )
+        // Wait briefly for initial discovery to light up adaptive composer controls.
+        _ = app.buttons["Start live voice"].waitForExistence(timeout: 5)
         try saveScreenshot(named: "02-home-idle.png")
 
         let field = app.textFields.firstMatch
@@ -47,6 +49,8 @@ final class AppFlowScreenshotUITests: XCTestCase {
         } else if composer.exists {
             composer.tap()
         }
+        // Let the composer card morph animation settle before capturing.
+        _ = app.buttons["Choose model"].waitForExistence(timeout: 3)
         try saveScreenshot(named: "03-composer-focused.png")
     }
 

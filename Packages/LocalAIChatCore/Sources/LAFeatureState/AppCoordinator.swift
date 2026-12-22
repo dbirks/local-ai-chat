@@ -186,6 +186,13 @@ public final class AppCoordinator {
             chatSessionStore.activeConversation = nil
             chatSessionStore.messages = []
         }
+        if !isOnboardingRequired, !chatSessionStore.isOffline {
+            await modelsSettingsStore.refreshModels()
+            if modelsSettingsStore.errorMessage == nil, !modelsSettingsStore.models.isEmpty {
+                connectionState = .connected(latencyMs: modelsSettingsStore.lastLatencyMs ?? 1)
+                refreshCapabilities()
+            }
+        }
         await familyStore.refreshState()
     }
 
@@ -205,7 +212,8 @@ public final class AppCoordinator {
             )
             if let summary = setupStore.discoverySummary {
                 modelsSettingsStore.models = summary.models
-                modelsSettingsStore.health[.chat] = .available
+                modelsSettingsStore.lastLatencyMs = summary.latencyMs
+                modelsSettingsStore.markUndeterminedModalitiesAvailable()
                 connectionState = .connected(latencyMs: summary.latencyMs)
             }
             refreshCapabilities()
