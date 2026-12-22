@@ -60,7 +60,7 @@ public enum CapabilityDetector {
         info: ServerModelInfo? = nil,
         ownedBy: String? = nil
     ) -> ModelDescriptor {
-        detect(id: id, info: info, ownedBy: ownedBy)
+        detect(id: modelID, info: info, ownedBy: ownedBy)
     }
 
     public static func detect(

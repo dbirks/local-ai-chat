@@ -51,7 +51,7 @@ public final class ServerTrustDelegate: NSObject, URLSessionDelegate, @unchecked
             return
         }
 
-        var trustError: Unmanaged<CFError>?
+        var trustError: CFError?
         if SecTrustEvaluateWithError(trust, &trustError) {
             // A valid CA-signed certificate remains under normal URLSession
             // trust evaluation, including publicly trusted *.ts.net certificates.
@@ -61,7 +61,7 @@ public final class ServerTrustDelegate: NSObject, URLSessionDelegate, @unchecked
 
         // Do not turn expiration, hostname mismatch, or other policy failures
         // into a self-signed TOFU prompt. -67800 is errSecCertificateUntrusted.
-        guard isUntrustedRoot(trustError) else {
+        guard Self.isUntrustedRoot(trustError) else {
             completionHandler(.cancelAuthenticationChallenge, nil)
             return
         }
@@ -127,7 +127,7 @@ public final class ServerTrustDelegate: NSObject, URLSessionDelegate, @unchecked
 
     private static func leafSubject(trust: SecTrust) -> String? {
         guard let leaf = leafCertificate(trust: trust) else { return nil }
-        return SecCertificateCopySubjectSummary(leaf)
+        return SecCertificateCopySubjectSummary(leaf) as String?
     }
 
     private func matches(_ challengeHost: String?, port challengePort: Int?) -> Bool {
@@ -138,11 +138,12 @@ public final class ServerTrustDelegate: NSObject, URLSessionDelegate, @unchecked
         return TLSPinStore.canonicalHost(challengeHost) == host && effectivePort == port
     }
 
-    private static func isUntrustedRoot(_ error: Unmanaged<CFError>?) -> Bool {
+    private static func isUntrustedRoot(_ error: CFError?) -> Bool {
         // Security's errSecCertificateUntrusted value. Keeping this check
         // narrow is intentional: an expired or wrong-host certificate must not
         // become trustworthy through the TOFU flow.
-        error?.code == -67800
+        guard let error else { return false }
+        return CFErrorGetCode(error) == -67800
     }
 }
 

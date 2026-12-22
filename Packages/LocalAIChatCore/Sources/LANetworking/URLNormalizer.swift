@@ -92,7 +92,8 @@ public enum URLNormalizer {
             case "wss": webSocketComponents.scheme = "wss"
             default: return nil
             }
-            result = webSocketComponents.url
+            guard let webSocketURL = webSocketComponents.url else { return nil }
+            result = webSocketURL
         }
         return result
     }

@@ -126,7 +126,7 @@ internal func LANetworkError(statusCode: Int, body: Data) -> NetworkError {
 internal func LAMapTransportError(_ error: Error) -> Error {
     if let networkError = error as? NetworkError { return networkError }
     if error is CancellationError { return NetworkError.cancelled }
-    return .transportError(String(describing: error))
+    return NetworkError.transportError(String(describing: error))
 }
 
 public actor OpenAIClient {

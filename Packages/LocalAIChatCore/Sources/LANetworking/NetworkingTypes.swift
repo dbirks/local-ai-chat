@@ -97,8 +97,23 @@ public struct URLSessionHTTPTransport: HTTPTransport, Sendable {
         }
         return (stream, httpResponse)
         #else
-        let (stream, response) = try await session.bytes(for: request)
+        let (asyncBytes, response) = try await session.bytes(for: request)
         let httpResponse = try Self.makeResponseData(response, body: Data())
+        let stream = AsyncThrowingStream<UInt8, Error> { continuation in
+            let task = Task {
+                do {
+                    for try await byte in asyncBytes {
+                        continuation.yield(byte)
+                    }
+                    continuation.finish()
+                } catch {
+                    continuation.finish(throwing: error)
+                }
+            }
+            continuation.onTermination = { _ in
+                task.cancel()
+            }
+        }
         return (stream, httpResponse)
         #endif
     }

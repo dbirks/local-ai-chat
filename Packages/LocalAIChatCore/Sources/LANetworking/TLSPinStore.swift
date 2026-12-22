@@ -121,12 +121,12 @@ public actor TLSPinStore {
     /// Explicitly stores or replaces a pin. This is the only mutating operation
     /// that can replace an existing fingerprint; evaluation itself is read-only.
     public func setPin(_ record: TLSPinRecord) {
-        let host = canonicalHost(record.host)
+        let host = Self.canonicalHost(record.host)
         let port = record.port > 0 ? record.port : 443
         var normalized = record
         normalized.host = host
         normalized.port = port
-        records[originKey(host: host, port: port)] = normalized
+        records[Self.originKey(host: host, port: port)] = normalized
     }
 
     @discardableResult
@@ -139,9 +139,9 @@ public actor TLSPinStore {
         pinnedAt: Date = Date()
     ) -> TLSPinRecord {
         let record = TLSPinRecord(
-            host: canonicalHost(host),
+            host: Self.canonicalHost(host),
             port: port.map { $0 > 0 ? $0 : 443 } ?? 443,
-            fingerprintSHA256: normalizedFingerprint(fingerprint),
+            fingerprintSHA256: Self.normalizedFingerprint(fingerprint),
             target: target,
             pinnedAt: pinnedAt,
             subjectSummary: subject
@@ -151,11 +151,11 @@ public actor TLSPinStore {
     }
 
     public func remove(host: String, port: Int? = nil) {
-        records.removeValue(forKey: originKey(host: host, port: port))
+        records.removeValue(forKey: Self.originKey(host: host, port: port))
     }
 
     public func record(host: String, port: Int? = nil) -> TLSPinRecord? {
-        records[originKey(host: host, port: port)]
+        records[Self.originKey(host: host, port: port)]
     }
 
     public func snapshot() -> [String: TLSPinRecord] {
